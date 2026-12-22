@@ -67,8 +67,9 @@ Gotchas:
   `blog/`, then `npm audit` in both; commit as `build:`. Versions are pinned exactly;
   Node in each `.nvmrc`.
 - Tests: `cd _home && npm test`; the blog's smoke tests run inside `npm run build`.
-- `CONTENT_TOKEN` (Workers Builds secret; GitHub fine-grained token `abdyas-content-read`,
-  Contents read-only on `abdyas-content`) expires 2027-12-11: renew it before then, or builds fail.
+- `CONTENT_TOKEN` (Workers Builds secret, one per Worker; GitHub fine-grained tokens
+  `abdyas-content-read` for the blog and `abdyas-home-content` for the home page, Contents
+  read-only on `abdyas-content`): both expire 2027-11-12, renew before then or builds fail.
 
 ## Open questions
 
