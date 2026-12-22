@@ -57,6 +57,9 @@ Gotchas:
   clone publishes the sample.
 - Astro 7 `astro dev` detaches: stop it with `npx astro dev stop`.
 - The home build reads the blog RSS, so it fails while the blog is redeploying: retry.
+- Recreating the GitHub repo breaks Workers Builds: reinstall the Cloudflare GitHub App, then
+  disconnect and connect the repo in each Worker. That drops its build variables (enter them
+  again, `CONTENT_TOKEN` included); the deploy hook stays.
 
 ## Maintenance
 
