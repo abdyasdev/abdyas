@@ -1,0 +1,168 @@
+/* Post text rendered by Astro from MDX. Values copied from the MUI styles the Gatsby
+   MDX components produced (src/components/MdxComponents.js before the Astro move). */
+
+:root {
+  --post-text: #1c1c1a;
+  --post-body: #2b2b28;
+  --post-disabled: #8a8984;
+  --post-mark: #3b5bdb14;
+  --post-divider: rgba(0, 0, 0, 0.12);
+  --post-caption: #5f5e5a; /* text.secondary: 4.5:1 or more on both backgrounds */
+  --post-serif: "Charis SIL", Charter, Georgia, serif;
+}
+/* body.dark-mode is set by the React layout; html.pre-dark covers the moment before it loads. */
+body.dark-mode,
+html.pre-dark body:not(.light-mode) {
+  --post-text: #f5f5f7;
+  --post-body: #c1c1c6;
+  --post-disabled: #86868b;
+  --post-mark: #e9daac20;
+  --post-divider: rgba(255, 255, 255, 0.12);
+  --post-caption: #a1a1a6;
+}
+html.pre-dark body:not(.light-mode) {
+  background-color: #0d0f0b;
+}
+
+.post-body {
+  color: var(--post-text);
+}
+.post-body p {
+  margin: 1.25rem 0 0;
+  color: var(--post-body);
+  font-family: var(--post-serif);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: -0.003em;
+  word-break: break-word;
+  hyphens: manual; /* no automatic "-" at line ends */
+}
+.post-body h1 {
+  margin: 2.5rem 0 -10px;
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 28px;
+  letter-spacing: 0;
+}
+.post-body h2 {
+  margin: 2rem 0 -10px;
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.167;
+  letter-spacing: 0;
+}
+.post-body blockquote {
+  margin: 1.5rem 0;
+  padding-left: 16px;
+  line-height: 32px;
+  border-left: 3px solid var(--post-disabled);
+  font-style: italic;
+}
+.post-body blockquote > p {
+  margin: 0;
+  color: var(--post-disabled);
+  font-family: Roboto, sans-serif;
+  line-height: inherit;
+}
+.post-body ul {
+  padding-left: 2rem;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+.post-body li {
+  list-style-type: square;
+  margin-top: 0.7em;
+  margin-bottom: -0.46em;
+  padding-left: 0.5rem;
+  font-family: var(--post-serif);
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: -0.003em;
+}
+.post-body hr {
+  margin: 0;
+  border: 0;
+  text-align: center;
+  height: auto;
+}
+.post-body hr::before {
+  content: "...";
+  font-size: 2rem;
+  letter-spacing: 16px;
+}
+.post-body a {
+  color: inherit;
+  text-decoration: underline;
+}
+.post-body mark {
+  background-color: var(--post-mark);
+  color: inherit;
+}
+.post-body figure {
+  margin: 1.5rem 0;
+  padding: 0;
+}
+.post-body figure img {
+  display: block;
+  max-width: 1440px;
+  height: auto;
+  margin: 0 auto;
+  cursor: zoom-in; /* tap opens it big (ImageZoom in PostPage.jsx) */
+}
+/* every picture in a post opens big, drawn SVG diagrams too (ZOOMABLE in PostPage.jsx) */
+.post-body img, .post-body svg[role="img"] { cursor: zoom-in; }
+/* Caption (the image's alt text): small, muted, centred under the image. */
+.post-body figcaption {
+  margin-top: 0.6rem;
+  color: var(--post-caption);
+  font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .post-body p {
+    font-size: 17px;
+    line-height: 28px;
+    margin-top: 1rem;
+  }
+  .post-body h1 {
+    font-size: 20px;
+    margin-top: 2rem;
+  }
+  .post-body h2 {
+    font-size: 17px;
+    margin-top: 1.5rem;
+  }
+}
+
+/* Images that GatsbyImage used to wrap: no inline gap, keep the aspect ratio. */
+img.thumb,
+img.cover {
+  display: block;
+  height: auto;
+}
+
+/* Long inline code (System.Net.Sockets.TCPClient) breaks anywhere, at the line end too, so it
+   fills the line instead of jumping whole to the next one and never pushes the page wider
+   than a phone screen; code blocks keep their own sideways scroll. */
+.post-body :not(pre) > code {
+  word-break: break-all;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* each piece keeps its padding and rounded box */
+}
+/* Inline code reads as part of the sentence: a bit smaller than the text, light grey
+   background in both themes, instead of the dark Prism block colours. */
+.post-body :not(pre) > code,
+.post-body :not(pre) > code[class*="language-"] {
+  font-size: 0.85em;
+  padding: 0.1em 0.2em;
+  background: rgba(127, 127, 127, 0.15);
+  color: inherit;
+  text-shadow: none;
+  border-radius: 4px;
+}

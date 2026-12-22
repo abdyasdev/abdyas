@@ -1,0 +1,176 @@
+/* Page frame and lists (approved mockups abdyas.redesign-*.html). Colours come from the MUI
+   theme variables (--mui-palette-*), so both themes follow the palette in Layout.jsx.
+   Wide (1181px and up): newsletter | content | search, topics, GitHub. Up to 1180px: one
+   column, the rails' search and topics move to the top bar and the chip row. */
+
+/* --- frame --- */
+.c-page { display: flex; flex-direction: column; min-height: calc(100vh - 57px); }
+.c-grid { flex: 1 0 auto; align-content: start; width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 220px minmax(0, 640px) 260px; grid-template-areas: "left main right"; gap: 48px; justify-content: center; font-family: Roboto, sans-serif; color: var(--mui-palette-text-primary); }
+.nw { grid-area: main; min-width: 0; padding: 32px 0 40px; font-family: Roboto, sans-serif; color: var(--mui-palette-text-primary); }
+.c-left { grid-area: left; position: sticky; top: 57px; align-self: start; padding: 32px 0; }
+.c-right { grid-area: right; padding: 32px 0; display: flex; flex-direction: column; gap: 28px; }
+.c-right h3 { font: 500 12px/20px Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mui-palette-text-secondary); margin: 0 0 10px; }
+.c-right .tw { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* buttons drawn as links: same font and box everywhere */
+button.nw-c, button.c-search, button.pm-n, button.sb-x { cursor: pointer; background: none; margin: 0; }
+.c-search { display: flex; width: 100%; align-items: center; justify-content: space-between; font: 400 14px/20px Roboto, sans-serif; color: var(--mui-palette-text-secondary); text-decoration: none; border: 1px solid var(--mui-palette-divider); border-radius: 2rem; padding: 8px 16px; }
+.c-search kbd { font: 400 11px/16px Roboto, sans-serif; padding: 0 5px; margin: 0 3px; border: 1px solid var(--mui-palette-divider); border-radius: 4px; }
+/* the rail search box shares the response fields' fill: a shade darker than the page (owner);
+   the top bar's Search button gets the same in Layout.jsx */
+button.c-search { background-color: rgba(0, 0, 0, 0.03); }
+.mode-dark button.c-search { background-color: rgba(0, 0, 0, 0.15); }
+.c-search:hover { border-color: var(--mui-palette-primary-main); color: var(--mui-palette-text-primary); }
+
+/* topic chip, pill button, "All topics" link */
+.nw-c { flex: none; display: inline-block; font: 400 13px/20px Roboto, sans-serif; color: var(--mui-palette-text-secondary); text-decoration: none; border: 1px solid var(--mui-palette-divider); border-radius: 2rem; padding: 2px 12px; background: none; }
+.nw-c:hover { color: var(--mui-palette-primary-main); border-color: var(--mui-palette-primary-main); }
+.nw-f { color: var(--mui-palette-text-primary); font-weight: 500; padding: 3px 14px; }
+.nw-all { font: 500 13px/20px Roboto, sans-serif; color: var(--mui-palette-text-secondary); text-decoration: none; white-space: nowrap; flex: none; }
+.nw-all:hover { color: var(--mui-palette-primary-main); }
+
+.nw-gh { display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
+/* Follow and Get Newsletter: filled in the accent, as the Respond button (owner) */
+.nw-gh .nw-f, .nw-news .nw-f { background: var(--mui-palette-primary-main); border-color: transparent; color: var(--mui-palette-primary-contrastText); }
+.nw-gh .nw-f:hover, .nw-news .nw-f:hover { background: var(--mui-palette-primary-dark); border-color: transparent; color: var(--mui-palette-primary-contrastText); }
+.nw-news h6 { font: 500 15px/22px Roboto, sans-serif; margin: 0 0 6px; }
+.nw-news p { margin: 0 0 12px; font-size: 13px; line-height: 19px; color: var(--mui-palette-text-secondary); }
+
+/* footer line, under the content column (wide screens only) */
+.c-foot { width: 100%; max-width: 1240px; margin: 4px auto 0; padding: 10px 24px 14px; display: grid; grid-template-columns: 220px minmax(0, 640px) 260px; gap: 48px; justify-content: center; font: 400 13px/20px Roboto, sans-serif; color: var(--mui-palette-text-secondary); }
+.c-foot > div { grid-column: 2; display: flex; justify-content: center; gap: 10px; }
+.c-foot a { color: inherit; text-decoration: none; }
+.c-foot a:hover { color: var(--mui-palette-primary-main); }
+.c-sep { opacity: .6; }
+
+/* --- post lists --- */
+.nw-top { display: none; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+/* the row's name, as the rail's "Topics" heading on desktop; one line with the chips (owner) */
+.nw-top h3 { flex: none; margin: 0; font: 500 12px/20px Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mui-palette-text-secondary); }
+/* one row of every chip that scrolls sideways (owner's pick); an edge fades where there is more
+   that way, the left and the right alike (owner) */
+.nw-chips { --fade-l: 0px; --fade-r: 40px; flex: 1 1 0; display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent); }
+.nw-chips::-webkit-scrollbar { display: none; }
+.nw-chips.scrolled { --fade-l: 40px; }
+.nw-chips.at-end { --fade-r: 0px; }
+.nw-h { display: flex; align-items: center; gap: 6px; font: 500 12px/20px Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mui-palette-text-secondary); margin: 0; }
+.nw-h svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+.nw-sec + .nw-sec { margin-top: 32px; }
+/* date on top; the thumbnail centred on the title and description only (owner), counts below */
+.nw-e { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta meta" "title thumb" "desc thumb"; column-gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--mui-palette-divider); }
+.nw-t { display: contents; }
+.nw-m { grid-area: meta; }
+.nw-e h2 { grid-area: title; align-self: end; }
+.nw-d { grid-area: desc; align-self: start; }
+.nw-i { grid-area: thumb; align-self: center; }
+.nw-e:last-child { border-bottom: 0; }
+.nw-m { margin: 0 0 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; font-size: 13px; line-height: 18px; color: var(--mui-palette-text-secondary); }
+.nw-e h2 { margin: 0; font: 700 24px/30px Roboto, sans-serif; letter-spacing: -.01em; }
+.nw-e h2 a { color: inherit; text-decoration: none; }
+.nw-e h2 a:hover { color: var(--mui-palette-primary-main); }
+.nw-d { margin: 8px 0 0; font: 400 17px/28px var(--post-serif); color: var(--post-body); }
+.nw-r { display: flex; align-items: center; gap: 14px; font-size: 13px; line-height: 18px; color: var(--mui-palette-text-secondary); }
+.nw-n { display: inline-flex; align-items: center; gap: 5px; }
+.nw-rt { margin-left: auto; } /* reading time, reads and the counts at the line's far right (owner) */
+.nw-n svg { flex: none; position: relative; top: -1px; } /* centres on the digits, not the line box (measured 0.75px low) */
+.nw-i { flex: none; display: block; width: 72px; height: 72px; border-radius: 4.8px; overflow: hidden; }
+.nw-i img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+
+/* --- topics page, topic page, 404 --- */
+.tp-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.tp-h h1 { margin: 0; font: 700 24px/32px Roboto, sans-serif; letter-spacing: -.01em; }
+.tp-c { display: flex; flex-wrap: wrap; gap: 8px; }
+.tc span { color: var(--mui-palette-text-secondary); }
+
+/* --- post page --- */
+.pg-head { padding: 0 0 20px; } /* no top padding: the meta line's 20px margin is the gap to the title (owner) */
+.pg-title { margin: 0 0 .35em; font: 900 32px/40px Roboto, sans-serif; letter-spacing: -.016em; }
+.pg-sub { margin: 0 0 .35em; font: 400 22px/28px Roboto, sans-serif; color: var(--mui-palette-text-disabled); }
+.mode-light .pg-sub { color: var(--mui-palette-text-secondary); } /* text.disabled is under 4.5:1 on the light page */
+.pm { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.pm-a { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pm-d { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 13px; line-height: 18px; color: var(--mui-palette-text-secondary); }
+.pm-b, .pe { display: flex; align-items: center; gap: 18px; }
+.pm-n { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; font: 400 14px/22px Roboto, sans-serif; color: var(--mui-palette-text-secondary); text-decoration: none; }
+.pm-n:hover { color: var(--mui-palette-primary-main); }
+.pe { padding: 28px 0 32px; }
+.pe-t { font-size: 13px; color: var(--mui-palette-text-secondary); }
+.rs-av { width: 32px; height: 32px; border-radius: 50%; background: var(--mui-palette-divider); flex: none; display: flex; align-items: center; justify-content: center; font: 500 13px Roboto, sans-serif; color: var(--mui-palette-text-primary); }
+.zoom { display: block; cursor: zoom-in; margin: 8px 0 24px; padding: 0; border: 0; background: none; width: 100%; }
+.zoom img { width: 100%; height: auto; display: block; border-radius: 4.8px; }
+/* every image gets the code block's corners (0.3em = 4.8px, owner) */
+.post-body img { border-radius: 4.8px; }
+.ms { margin-top: 40px; }
+/* the post's More stories in the right rail (PostPage RailStories): hidden until the reader reaches
+   the end, then held at the top of the column (sticky) until the topics come back down to it */
+.c-more { position: sticky; top: 89px; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s linear .5s; }
+.c-more.on { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+.c-more .ms { margin-top: 0; }
+@media (max-width: 1180px) { .c-more { display: none; } }
+@media (min-width: 1181px) { .pe-more { display: none; } }
+.ms-h { font: 500 12px/20px Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--mui-palette-text-secondary); margin: 0 0 4px; }
+.ms-i { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; padding: 16px 0; text-decoration: none; color: inherit; }
+.ms-i + .ms-i { border-top: 1px solid var(--mui-palette-divider); }
+.ms-t { margin: 0; font: 500 17px/24px Roboto, sans-serif; }
+.ms-i:hover .ms-t { color: var(--mui-palette-primary-main); }
+.ms-i .nw-i { width: 56px; height: 56px; margin: 0; }
+
+/* reading bar on a scrolled post: title, Close, 2px progress line */
+.sb { position: fixed; top: 0; left: 0; right: 0; height: 57px; z-index: 1250; background: var(--mui-palette-background-default); border-bottom: 1px solid var(--mui-palette-divider); font-family: Roboto, sans-serif; }
+.sb-in { max-width: 1086px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sb-t { font: 500 16px/24px Roboto, sans-serif; color: var(--mui-palette-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sb-x { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; color: var(--mui-palette-text-secondary); }
+.sb-x:hover { color: var(--mui-palette-primary-main); background-color: var(--mui-palette-action-hover); }
+@media (min-width: 1081px) { .sb { display: none; } } /* desktop: no reading bar (owner) */
+/* back to top: desktop only, fixed at the bottom just right of the post, on the rail's left edge
+   (the post ends 300px right of the page centre, then the 48px gap); its name centred under it */
+.tt { position: fixed; left: calc(50% + 348px); bottom: 32px; z-index: 1100; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; font: 400 12px/16px Roboto, sans-serif; color: var(--mui-palette-text-secondary); }
+.tt-c { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--mui-palette-action-selected); color: var(--mui-palette-text-primary); }
+.tt:hover, .tt:hover .tt-c { color: var(--mui-palette-primary-main); }
+@media (max-width: 1080px) { .tt { display: none; } }
+.sb-p { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--mui-palette-primary-main); }
+
+/* Every button's hover fades over 1s, both ways (MUI's own transitions are overridden). */
+.nw-c, .nw-all, .c-search, .c-foot a, .nw-e h2 a, .pm-n, .ms-t, .sb-x, .tt, .MuiButton-root, .MuiIconButton-root {
+  transition: background-color 1s ease, color 1s ease, border-color 1s ease !important;
+}
+/* back to top also keeps its 0.5s fade in and out (PostPage FADE_MS), which the rule above would drop */
+.tt { transition: opacity 0.5s ease, color 1s ease !important; }
+@media (prefers-reduced-motion: reduce) {
+  .nw-c, .nw-all, .c-search, .c-foot a, .nw-e h2 a, .pm-n, .ms-t, .sb-x, .tt, .c-more, .MuiButton-root, .MuiIconButton-root { transition: none !important; }
+}
+
+/* --- tablet and phone: one column; newsletter and footer line under the content --- */
+@media (max-width: 1180px) {
+  .c-grid { display: block; max-width: 680px; }
+  .nw { padding: 24px 0 8px; }
+  .nw-top { display: flex; }
+  /* a post in a list, as the old blog (owner, measured on the live site): the thumbnail 100px,
+     centred beside the text; the description two lines at most */
+  .nw-i { width: 100px; height: 100px; }
+  .nw-d { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .c-right { padding: 8px 0 24px; }
+  .c-right .c-search, .c-right .c-topics { display: none; }
+  .c-left { position: static; padding: 8px 0 24px; }
+  .c-foot { display: block; max-width: 680px; padding: 10px 24px 14px; }
+  .sb-in { padding: 0 24px; }
+}
+@media (max-width: 1080px) {
+  .c-foot { padding-bottom: 80px; } /* room for the bottom nav */
+}
+@media (max-width: 640px) {
+  .c-grid { padding: 0 16px; }
+  .nw { padding-top: 20px; }
+  .nw-top { margin-bottom: 20px; }
+  .nw-e { column-gap: 14px; padding: 18px 0; }
+  .nw-e h2 { font-size: 20px; line-height: 26px; }
+  .nw-d { font-size: 16px; line-height: 26px; }
+  .nw-i { width: 80px; height: 80px; } /* owner: 56px read too small on phones */
+  .nw-d { display: none; } /* phones: date and title only, as the old blog */
+  .nw-e { grid-template-areas: "meta meta" "title thumb"; }
+  .nw-e h2 { align-self: center; } /* the thumbnail centred on the title alone */
+  .tp-h h1 { font-size: 20px; line-height: 28px; }
+  .pg-title { font-size: 26px; line-height: 34px; }
+  .ms-i .nw-i { width: 48px; height: 48px; }
+  .sb-in { padding: 0 16px; }
+}

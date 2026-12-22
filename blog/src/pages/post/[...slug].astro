@@ -1,0 +1,48 @@
+---
+import { getImage } from "astro:assets"
+import { render } from "astro:content"
+import Base from "../../layouts/Base.astro"
+import PostPage from "../../views/PostPage.jsx"
+import { SITE, card, getPosts, getSiteData, tagPath } from "../../lib/posts.js"
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  // More stories: always 3 (fewer only if the blog has fewer posts). First the newer and
+  // the older neighbour (posts are sorted newest first), then the newest other posts.
+  return posts.map((post, i) => {
+    const neighbours = [posts[i - 1], posts[i + 1]].filter(Boolean)
+    const rest = posts.filter(p => p !== post && !neighbours.includes(p))
+    return { params: { slug: post.id }, props: { post, more: [...neighbours, ...rest].slice(0, 3) } }
+  })
+}
+
+const { post, more } = Astro.props
+const { Content } = await render(post.entry)
+const cover = await getImage({ src: post.entry.data.featuredImage, width: 1384 })
+const site = await getSiteData()
+const date = post.date.toLocaleDateString("en-US", { timeZone: "UTC" }) // 11/20/2026, as the old search showed
+---
+<Base title={post.title} description={post.description || post.excerpt} image={cover.src}>
+  <PostPage
+    client:load
+    site={site}
+    post={{
+      slug: post.id,
+      title: post.title,
+      description: post.description,
+      author: "", // Gatsby read frontmatter.author, which no post sets
+      dateLong: post.dateLong,
+      timeToRead: post.timeToRead,
+      lyketId: post.lyketId,
+      image: cover.src,
+      imageWidth: post.entry.data.featuredImage.width, // original ratio, as GatsbyImage used
+      imageHeight: post.entry.data.featuredImage.height,
+    }}
+    tags={post.tags.map(name => ({ name, path: tagPath(name) }))}
+    more={more.map(card)}
+  >
+    <span data-pagefind-meta={`title:${post.title}`} hidden></span>
+    <span data-pagefind-meta={`date:${date}`} hidden></span>
+    <Content />
+  </PostPage>
+</Base>

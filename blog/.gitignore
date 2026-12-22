@@ -1,0 +1,16 @@
+# Posts kept out of the build
+content/posts/cams/
+content/posts/covid/
+content/posts/day-in-the-life/
+content/posts/hines/
+content/posts/microsoft/
+content/posts/periship/
+content/posts/wfh/
+
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+*.log
+.DS_Store

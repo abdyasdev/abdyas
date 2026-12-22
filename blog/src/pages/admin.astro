@@ -1,0 +1,14 @@
+---
+// Owner-only moderation of reader responses. Cloudflare Access guards /admin and /api/admin/*;
+// the Worker checks the Access token again on every API call.
+import Base from "../layouts/Base.astro"
+import AdminPage from "../views/AdminPage.jsx"
+import { getPosts, getSiteData } from "../lib/posts.js"
+
+const site = await getSiteData()
+// slug -> title, so each response names its post without another API call
+const titles = Object.fromEntries((await getPosts()).map(p => [p.id, p.title]))
+---
+<Base title="Responses" noindex>
+  <AdminPage client:load site={site} titles={titles} />
+</Base>

@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro"
+import TagsPage from "../views/TagsPage.jsx"
+import { getSiteData } from "../lib/posts.js"
+
+const site = await getSiteData()
+---
+<Base title="Story Topics">
+  <TagsPage client:load site={site} />
+</Base>

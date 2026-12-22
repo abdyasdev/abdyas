@@ -1,0 +1,23 @@
+// Cloudflare Worker for the abdyas.dev home page. Deploy: `npm run deploy` from _home/.
+{
+  "name": "abdyas-home",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  // public/index.html is generated from content.md before every dev run and deploy.
+  "build": { "command": "node build.js", "watch_dir": ["../content", "../content.example", "template.html", "public/privacy.html"] },
+  "assets": {
+    "directory": "./public",
+    // Only the API runs the worker; static files are free and headers come from public/_headers.
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [
+    { "pattern": "abdyas.dev", "custom_domain": true },
+    { "pattern": "www.abdyas.dev", "custom_domain": true }
+  ],
+  "vars": {
+    "FROM_EMAIL": "contact@abdyas.dev"
+  },
+  // CONTACT_EMAIL, PUBLIC_EMAIL and TURNSTILE_SECRET are secrets: `npx wrangler secret put <NAME>`.
+  "send_email": [{ "name": "EMAIL" }],
+  "observability": { "enabled": true }
+}

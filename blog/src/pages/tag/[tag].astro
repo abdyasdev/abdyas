@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro"
+import TagPage from "../../views/TagPage.jsx"
+import { card, getPosts, getSiteData, getTags } from "../../lib/posts.js"
+import kebabCase from "lodash/kebabCase.js"
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return (await getTags()).map(tag => ({
+    params: { tag: kebabCase(tag.name) },
+    props: { tag: tag.name, posts: posts.filter(p => p.tags.includes(tag.name)).map(card) },
+  }))
+}
+
+const { tag, posts } = Astro.props
+const site = await getSiteData()
+---
+<Base title={`${tag} (${posts.length})`}>
+  <TagPage client:load site={site} tag={tag} posts={posts} />
+</Base>

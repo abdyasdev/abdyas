@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro"
+import IndexPage from "../views/IndexPage.jsx"
+import { card, getPosts, getSiteData } from "../lib/posts.js"
+
+const site = await getSiteData()
+const posts = (await getPosts()).map(card)
+---
+<Base title="Stories">
+  <IndexPage client:load site={site} posts={posts} />
+</Base>

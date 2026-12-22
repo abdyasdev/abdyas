@@ -1,0 +1,10 @@
+# Old post URLs -> new ones (Workers static assets read this file). Kept forever:
+# links shared elsewhere keep working. Add two lines here whenever a slug changes.
+/post/2026/hello-world /post/2026/hello-world-welcome-to-my-small-corner-of-the-internet/ 301
+/post/2026/hello-world/* /post/2026/hello-world-welcome-to-my-small-corner-of-the-internet/:splat 301
+/post/2026/teaching-claude-code-how-i-work /post/2026/how-i-taught-claude-to-work-my-way/ 301
+/post/2026/teaching-claude-code-how-i-work/* /post/2026/how-i-taught-claude-to-work-my-way/:splat 301
+/post/2026/how-i-taught-claude-code-to-work-my-way /post/2026/how-i-taught-claude-to-work-my-way/ 301
+/post/2026/how-i-taught-claude-code-to-work-my-way/* /post/2026/how-i-taught-claude-to-work-my-way/:splat 301
+/tag/claude-code /tag/claude/ 301
+/tag/claude-code/* /tag/claude/:splat 301

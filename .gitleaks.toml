@@ -1,0 +1,7 @@
+# Default gitleaks rules, minus public client-side tokens that are meant to be in HTML.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Cloudflare Web Analytics beacon token: public by design, shipped in every page"
+regexes = ['''03e0972d821540b491e503ceb53b90ce''']

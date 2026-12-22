@@ -1,0 +1,407 @@
+/* Roboto (from the blog), only for the contact and privacy sheets, so they match the blog's drawer. */
+@font-face { font-family: "abdyas-sheet"; src: url("fonts/roboto-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "abdyas-sheet"; src: url("fonts/roboto-latin-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "abdyas-sheet"; src: url("fonts/roboto-latin-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "abdyas-sheet"; src: url("fonts/roboto-latin-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+/* Charis SIL (free licence, from the blog): the popup text, in the blog post's font. */
+@font-face { font-family: "abdyas-serif"; src: url("fonts/charis-sil-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+/* The logo's font (DejaVu Sans Mono, free licence), Latin subset, for the profile text. */
+@font-face { font-family: "abdyas-mono"; src: url("fonts/dejavu-sans-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "abdyas-mono"; src: url("fonts/dejavu-sans-mono-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* Home page styles. Tokens come from lib/ui.css (copied from skillbook, never edited here);
+   this file adds the page layout. */
+
+/* --- base (page scale, not the dense tool scale of ui.css) --- */
+html { height: 100%; scroll-behavior: smooth; scrollbar-gutter: stable; } /* no sideways jump when a popup locks the scroll */
+body {
+  min-height: 100%;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page background copied from the blog (blog/src/styles/style.css): its page colours, a soft
+   glow top left, and a thin line grid at the top that fades out. */
+:root { --bg: #f5f7fb; --page-line: rgba(40, 60, 110, 0.05); --page-glow: rgba(59, 91, 219, 0.08); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0d0f0b; --page-line: rgba(236, 235, 225, 0.055); --page-glow: rgba(233, 218, 172, 0.09); }
+}
+:root[data-theme="dark"] { --bg: #0d0f0b; --page-line: rgba(236, 235, 225, 0.055); --page-glow: rgba(233, 218, 172, 0.09); }
+body {
+  position: relative;
+  background-image: radial-gradient(60rem 30rem at 10% -10%, var(--page-glow), transparent 70%);
+  background-repeat: no-repeat;
+}
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 460px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--page-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--page-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 75% 100% at 50% 0%, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 100% at 50% 0%, #000 10%, transparent 78%);
+}
+a { color: var(--text); text-decoration: none; }
+a:hover { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+p { margin: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* --- layout --- */
+.page { padding: 20px 40px 0; }
+.top, .frame, .foot { max-width: 1080px; margin: 0 auto; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0 22px;
+  border: 0;
+}
+.top-right { display: flex; align-items: center; gap: 24px; }
+.top nav { display: flex; gap: 22px; flex: none; }
+/* The wordmark is SVG paths (build-free, same on every device); letters follow the text colour. */
+.logo { display: inline-flex; color: var(--text); }
+.logo svg { display: block; height: 20px; width: auto; }
+/* Text for screen readers and search engines; the visible name is the SVG next to it. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.frame { position: relative; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.row { position: relative; border-top: 1px solid var(--line); }
+/* "+" marks where row lines meet the frame */
+.row::before, .row::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(var(--muted), var(--muted)) center / 1.2px 100% no-repeat,
+    linear-gradient(var(--muted), var(--muted)) center / 100% 1.2px no-repeat;
+}
+.row::before { left: -7px; }
+.row::after { right: -7px; }
+/* the same marks where the frame closes at the bottom */
+.frame::before, .frame::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(var(--muted), var(--muted)) center / 1.2px 100% no-repeat,
+    linear-gradient(var(--muted), var(--muted)) center / 100% 1.2px no-repeat;
+}
+.frame::before { left: -7px; }
+.frame::after { right: -7px; }
+
+.split { display: flex; flex-wrap: wrap; }
+.cell { padding: 40px 36px; }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 0 28px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.foot a { color: var(--muted); }
+.foot a:hover { color: var(--text); }
+
+/* --- components --- */
+.nav { color: var(--muted); transition: color .15s; }
+.nav:hover { color: var(--text); }
+
+.mode {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  transition: color .15s;
+}
+.mode:hover { color: var(--accent); }
+/* same icons as the blog: sun in dark mode, moon in light mode */
+.mode .for-dark { display: none; }
+:root[data-theme="dark"] .mode .for-dark { display: block; }
+:root[data-theme="dark"] .mode .for-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mode .for-dark { display: block; }
+  :root:not([data-theme="light"]) .mode .for-light { display: none; }
+}
+
+.eyebrow {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.profile {
+  flex: 0 1 340px;
+  min-width: 0;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+/* The logo instead of a photo: the page shows no face (privacy). */
+.avatar { width: 72px; height: 72px; display: block; }
+.who { display: flex; flex-direction: column; gap: 4px; }
+.role, .tags { font-family: "abdyas-mono", ui-monospace, monospace; }
+.who h1 { display: flex; justify-content: center; color: var(--text); }
+.who h1 svg { display: block; height: 20px; width: auto; }
+.role { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tags li { font-size: 12px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+/* Equal halves by default; a revealed address is wider and pushes GitHub to its own line. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: stretch;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.links > * { flex: 1 1 120px; }
+.email-row, .links a {
+  height: 36px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.email-row:hover, .links a:hover { border-color: var(--accent); }
+.email-row { background: var(--accent); border-color: var(--accent); }
+.email-row .link-btn, .email-row .link-btn:hover, .email-row .link-btn[data-state="copied"] { color: var(--accent-text); font-weight: 600; }
+.email-row:hover { filter: brightness(1.1); }
+.links .ts { flex-basis: 100%; }
+.links a span { color: var(--muted); }
+.link-btn {
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background: none;
+  color: var(--text);
+}
+.link-btn:hover { color: var(--accent); }
+.link-btn[data-state="copied"] { color: var(--accent); }
+
+.about {
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.blogline {
+  align-self: stretch;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.blogline .eyebrow { margin: 0; font-size: 12px; color: var(--muted); }
+.blogline .post {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  container-type: inline-size;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+.bpost { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 4px 0; }
+.bpost:hover .post { color: var(--accent); }
+.blogline .meta { display: flex; gap: 6px; font-size: 13px; color: var(--muted); }
+/* One line: slides left until the end shows, pauses, slides back. A title that fits
+   stays still (min with 0). Hover pauses it; reduced motion cuts it with an ellipsis. */
+.blogline .track { display: inline-block; animation: swing 4s ease-in-out infinite alternate; }
+.bpost:hover .track, .bpost:focus-visible .track { animation-play-state: paused; }
+@keyframes swing {
+  0%, 20% { transform: none; }
+  80%, 100% { transform: translateX(min(0px, calc(100cqw - 100%))); }
+}
+
+/* Contact and privacy popups: a copy of the blog's (Popup.jsx; MUI Dialog from 600px up, Drawer
+   below), same sizes and the blog's own colours (--sh-*), so both sites show the same popup. */
+:root {
+  --sh-paper: #f8f9fc; --sh-text: #1c1c1a; --sh-muted: #5f5e5a; --sh-line: rgba(0, 0, 0, .23); --sh-focus: #3b5bdb; --sh-err: #d32f2f;
+  --sh-fill: rgba(0, 0, 0, .03); --sh-hint: .42; --sh-pill: #3b5bdb; --sh-pill-text: #fff; --sh-pill-hover: #294099;
+  --sh-edge: rgba(0, 0, 0, .08); --sh-shadow: rgba(0, 0, 0, .2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sh-paper: #14170f; --sh-text: #f5f5f7; --sh-muted: #a1a1a6; --sh-line: rgba(255, 255, 255, .23); --sh-focus: #e9daac; --sh-err: #f44336;
+    --sh-fill: rgba(0, 0, 0, .15); --sh-hint: .5; --sh-pill: #e9daac; --sh-pill-text: rgba(0, 0, 0, .87); --sh-pill-hover: #a39978;
+    --sh-edge: rgba(255, 255, 255, .08); --sh-shadow: rgba(0, 0, 0, .6);
+  }
+}
+:root[data-theme="dark"] {
+  --sh-paper: #14170f; --sh-text: #f5f5f7; --sh-muted: #a1a1a6; --sh-line: rgba(255, 255, 255, .23); --sh-focus: #e9daac; --sh-err: #f44336;
+  --sh-fill: rgba(0, 0, 0, .15); --sh-hint: .5; --sh-pill: #e9daac; --sh-pill-text: rgba(0, 0, 0, .87); --sh-pill-hover: #a39978;
+  --sh-edge: rgba(255, 255, 255, .08); --sh-shadow: rgba(0, 0, 0, .6);
+}
+html:has(#contact[open], #privacy[open]) { overflow: hidden; } /* the page doesn't scroll behind */
+#contact, #privacy {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  max-height: 90vh;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--sh-paper);
+  color: var(--sh-text);
+  font-family: "abdyas-sheet", Roboto, Helvetica, Arial, sans-serif;
+}
+#contact[open], #privacy[open] { animation: sheet-up .225s cubic-bezier(0, 0, .2, 1); }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { #contact[open], #privacy[open] { animation: none; } }
+#contact::backdrop, #privacy::backdrop { background: rgba(0, 0, 0, .5); backdrop-filter: blur(4px); }
+.contact-box, .privacy-box { box-sizing: border-box; max-width: 600px; margin: 20px auto; padding: 0 24px; display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 599px) { .contact-box, .privacy-box { padding: 0 16px; } }
+/* Title as the blog post title (frame.css .pg-title), text in the post body's font at 16/26 (owner). */
+.contact-box h2, .privacy-box h2 { margin: 0; padding-right: 40px; font: 900 32px/40px "abdyas-sheet", Roboto, sans-serif; letter-spacing: -.016em; color: var(--sh-text); }
+@media (max-width: 640px) { .contact-box h2, .privacy-box h2 { font-size: 26px; line-height: 34px; } }
+.contact-box .lead, .privacy-box p { margin: 0; color: var(--sh-muted); font: 400 16px/26px "abdyas-serif", Charter, Georgia, serif; letter-spacing: -.003em; }
+.contact-box .lead { margin-bottom: 12px; }
+.inline-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+/* The blog's response form fields (Responses.jsx fieldCorners): MUI outlined, small inputs, 4.8px corners, a darker fill. */
+#msg { display: flex; flex-direction: column; gap: 8px; }
+.field {
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  margin: 0;
+  padding: 7.5px 13px; /* MUI small: 8.5px 14px inside a 1px outline */
+  border: 1px solid var(--sh-line);
+  border-radius: 4.8px;
+  background: var(--sh-fill);
+  color: var(--sh-text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 23px;
+  letter-spacing: .15px;
+}
+textarea.field { display: block; height: 102px; padding: 15.5px 13px; resize: none; }
+.field::placeholder { color: var(--sh-text); opacity: var(--sh-hint); }
+.field:hover { border-color: var(--sh-text); }
+.field:focus { outline: none; border-color: var(--sh-focus); } /* colour only, not 2px (owner) */
+#msg .ts:empty { display: block; } /* keeps the blog's gap above Send */
+.send-row { display: flex; justify-content: flex-end; }
+/* The blog's small contained pill (Respond, Send, Got it). */
+.pill-btn {
+  box-sizing: border-box;
+  min-width: 64px;
+  height: 30.75px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--sh-pill);
+  color: var(--sh-pill-text);
+  font: 500 13px/22.75px "abdyas-sheet", Roboto, sans-serif;
+  letter-spacing: .37px;
+  cursor: pointer;
+  transition: background .25s;
+}
+.pill-btn:hover { background: var(--sh-pill-hover); }
+.pill-btn:disabled { opacity: .6; cursor: progress; }
+.contact-box .banner { box-sizing: border-box; background: transparent; color: var(--sh-muted); border: 0; padding: 0; font-size: 14px; }
+.contact-box .banner.err { color: var(--sh-err); }
+.done { margin: 0; padding: 32px 0; text-align: center; font-weight: 500; }
+.privacy-actions { margin-top: 4px; }
+
+/* X: only on the centered box; the sheet closes by a tap outside. */
+.x { display: none; position: absolute; top: 12px; right: 12px; z-index: 1; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--sh-muted); align-items: center; justify-content: center; cursor: pointer; }
+.x:hover { color: var(--sh-text); background: rgba(127, 127, 127, .12); }
+@media (min-width: 600px) {
+  #contact, #privacy {
+    inset: 0;
+    margin: auto;
+    width: min(600px, calc(100vw - 48px));
+    height: fit-content;
+    max-height: calc(100vh - 48px);
+    border: 1px solid var(--sh-edge);
+    border-radius: 8px;
+    box-shadow: 0 24px 64px var(--sh-shadow);
+  }
+  #contact[open], #privacy[open] { animation: pop-in .225s cubic-bezier(0, 0, .2, 1); }
+  .contact-box, .privacy-box { max-width: none; margin: 0; padding: 40px 48px 36px; }
+  .x { display: flex; }
+}
+@keyframes pop-in { from { opacity: 0; } }
+
+/* Privacy page: title on the left, policy on the right, like the home page. */
+.pv-side { flex: 0 1 340px; min-width: 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pv-side h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.pv-side .upd { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--muted); }
+.back:hover { color: var(--accent); }
+.row.end { height: 0; margin-top: 0; }
+.ts:empty { display: none; }
+
+/* --- motion: text falls in from above, top to bottom, once on load.
+   User-requested exception to "motion only on user action"; transform + opacity only. --- */
+@keyframes drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.fx { animation: drop .5s cubic-bezier(.2, .7, .2, 1) both; }
+.d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .25s; }
+.d4 { animation-delay: .35s; } .d5 { animation-delay: .45s; } .d6 { animation-delay: .55s; }
+.d7 { animation-delay: .65s; }
+@media (prefers-reduced-motion: reduce) {
+  .blogline .track { animation: none; }
+  .blogline .post { text-overflow: ellipsis; }
+}
+@media (prefers-reduced-motion: reduce) { .fx { animation: none; } html { scroll-behavior: auto; } }
+
+/* --- media --- */
+@media (max-width: 720px) {
+  .page { padding: 16px 16px 0; }
+  .top-right { gap: 12px; }
+  .top nav { gap: 12px; }
+  .cell { padding: 28px 20px; }
+  .profile { flex: 1 1 100%; border-right: 0; border-bottom: 1px solid var(--line); }
+  .pv-side { flex: 1 1 100%; border-right: 0; border-bottom: 1px solid var(--line); }
+  .about { font-size: 15px; }
+}

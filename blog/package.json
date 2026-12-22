@@ -1,0 +1,40 @@
+{
+  "name": "abdyas-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist && npm test",
+    "preview": "astro preview",
+    "dev:api": "wrangler d1 migrations apply DB --local && wrangler dev",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.10",
+    "@astrojs/mdx": "8.1.6",
+    "@astrojs/react": "7.1.9",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@fontsource/charis-sil": "5.3.0",
+    "@fontsource/roboto": "5.3.1",
+    "@lyket/react": "2.1.0",
+    "@mui/icons-material": "7.3.11",
+    "@mui/material": "7.3.11",
+    "astro": "7.4.14",
+    "hast-util-to-string": "3.0.1",
+    "lodash": "4.18.1",
+    "mdast-util-to-string": "4.0.0",
+    "pagefind": "1.6.0",
+    "prismjs": "1.30.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "reading-time": "1.5.0",
+    "refractor": "5.0.0",
+    "unist-util-visit": "5.2.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

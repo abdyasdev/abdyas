@@ -1,0 +1,63 @@
+---
+// <head> for every page; the visible page is one React island (client:load).
+import "@fontsource/roboto/latin-300.css"
+import "@fontsource/roboto/latin-400.css"
+import "@fontsource/roboto/latin-500.css"
+import "@fontsource/roboto/latin-700.css"
+import "@fontsource/roboto/latin-900.css"
+// Post text: Charis SIL is the free Charter design; self-hosted so Windows and Android get it too.
+import "@fontsource/charis-sil/latin-400.css"
+import "@fontsource/charis-sil/latin-400-italic.css"
+import "@fontsource/charis-sil/latin-700.css"
+import "../styles/normalize.css"
+import "../styles/style.css"
+import "../styles/prism/one-dark.css"
+import "prismjs/plugins/line-numbers/prism-line-numbers.css"
+import "../styles/post-body.css"
+import "../styles/frame.css"
+import { SITE } from "../lib/posts.js"
+
+const { title, description = SITE.description, image, noindex = false } = Astro.props
+// home: site first; other pages: page first, so tabs show what the page is
+const fullTitle = Astro.url.pathname === "/" ? `${SITE.title} · ${title}` : `${title} · ${SITE.title}`
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, SITE.url).href} />}
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#fff" />
+    <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicons/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="anonymous" />
+    <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="blog.abdyas.dev RSS" href="/rss.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <script is:inline>
+      // Pick the theme before first paint so the static post text is not flashed in the wrong colours.
+      try {
+        // MUI keeps the choice in "mui-mode"; "dark-mode" is the older key (true/false), copied over once.
+        var m = localStorage.getItem("mui-mode")
+        var s = localStorage.getItem("dark-mode")
+        if (!m && s !== null) localStorage.setItem("mui-mode", (m = JSON.parse(s) === true ? "dark" : "light"))
+        var dark = m === "dark" || (m !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)
+        document.documentElement.classList.add(dark ? "pre-dark" : "pre-light", dark ? "mode-dark" : "mode-light")
+      } catch (e) {}
+    </script>
+    <!-- Cloudflare Web Analytics: cookieless, no personal data -->
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "03e0972d821540b491e503ceb53b90ce"}'></script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

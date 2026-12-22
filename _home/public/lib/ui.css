@@ -1,0 +1,307 @@
+/* ui.css v1 — house styles (code-standard skill). Tokens first; components use tokens only.
+   Copied into each project; fix it in skillbook first, then copy again. */
+
+/* --- tokens --- */
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4;
+  --card: #fff;
+  --text: #1c1c1a;
+  --muted: #5c5c57;
+  --line: #e2e2dd;
+  --line2: #efefea;
+  --accent: #1d4ed8;
+  --accent-text: #fff;
+  --pend-bg: #fffbeb;
+  --pend: #92400e;
+  --pend-ring: #f59e0b;
+  --off: #c9c9c3;
+  --info-bg: #eff6ff;
+  --info-line: #bfdbfe;
+  --info: #1e3a8a;
+  --err: #b91c1c;
+}
+
+/* Dark: the OS setting, unless the user chose light; or the user chose dark.
+   data-theme on <html> is set by the theme toggle (localStorage["theme"]). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #161615;
+    --card: #1f1f1d;
+    --text: #ececea;
+    --muted: #a3a39d;
+    --line: #34342f;
+    --line2: #2a2a27;
+    --accent: #6b8cff;
+    --accent-text: #0b0b0a;
+    --pend-bg: #2b2414;
+    --pend: #fbbf24;
+    --pend-ring: #f59e0b;
+    --off: #4a4a45;
+    --info-bg: #172036;
+    --info-line: #2c3e66;
+    --info: #bcd0ff;
+    --err: #f87171;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161615;
+  --card: #1f1f1d;
+  --text: #ececea;
+  --muted: #a3a39d;
+  --line: #34342f;
+  --line2: #2a2a27;
+  --accent: #6b8cff;
+  --accent-text: #0b0b0a;
+  --pend-bg: #2b2414;
+  --pend: #fbbf24;
+  --pend-ring: #f59e0b;
+  --off: #4a4a45;
+  --info-bg: #172036;
+  --info-line: #2c3e66;
+  --info: #bcd0ff;
+  --err: #f87171;
+}
+
+/* --- base --- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.35 Inter, system-ui, sans-serif;
+}
+
+button { font: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+[hidden] { display: none !important; }
+
+h1 { margin: 0; font-size: 16px; font-weight: 650; }
+h2 { margin: 0 0 8px; font-size: 18px; }
+
+.muted { color: var(--muted); font-size: 12px; }
+.sub { font-size: 11.5px; color: var(--muted); }
+.error { color: var(--err); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+
+/* --- layout --- */
+.wrap {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+section { display: flex; flex-direction: column; gap: 6px; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+.row {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* --- components --- */
+.btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+}
+.btn.primary { border: 0; background: var(--accent); color: var(--accent-text); font-weight: 600; }
+.btn.primary:disabled { background: var(--line); color: var(--muted); opacity: 1; }
+
+.pill {
+  font-size: 12px;
+  color: var(--pend);
+  background: var(--pend-bg);
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+.banner {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--info-bg);
+  border: 1px solid var(--info-line);
+  color: var(--info);
+  font-size: 12px;
+}
+.banner.err { color: var(--err); border-color: var(--err); background: transparent; }
+
+nav { display: flex; gap: 2px; flex: 1 1 auto; }
+nav button {
+  height: 38px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+nav button[aria-selected="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+label, .lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
+.lbl.gap { margin-left: 8px; }
+
+input[type=search],
+input[type=text],
+input[type=number] {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+.seg { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { height: 28px; padding: 0 10px; border: 0; background: var(--card); color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+
+/* toggle switch: state comes from aria-checked */
+.sw { display: flex; align-items: center; gap: 6px; }
+.toggle {
+  width: 30px;
+  height: 16px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  position: relative;
+  background: var(--off);
+  flex: none;
+}
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left .15s;
+}
+.toggle[aria-checked="true"] { background: var(--accent); }
+.toggle[aria-checked="true"]::after { left: 16px; }
+.toggle.changed { box-shadow: 0 0 0 2px var(--pend-ring); }
+.toggle:disabled { opacity: .45; }
+.locked { font-weight: 600; }
+
+/* value kind badge: IP / D */
+.k {
+  display: inline-block;
+  min-width: 20px;
+  margin-right: 6px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+/* spinner: withBusy() on buttons, loadingRow() in tables. Eight dots on a ring, fading
+   behind the leader, turned one dot per step; takes the text color. */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  background:
+    radial-gradient(circle, currentColor 1.3px, transparent 1.6px) 5px 0 / 4px 4px,
+    radial-gradient(circle, color-mix(in srgb, currentColor 88%, transparent) 1.3px, transparent 1.6px) 1.5px 1.5px / 4px 4px,
+    radial-gradient(circle, color-mix(in srgb, currentColor 75%, transparent) 1.3px, transparent 1.6px) 0 5px / 4px 4px,
+    radial-gradient(circle, color-mix(in srgb, currentColor 63%, transparent) 1.3px, transparent 1.6px) 1.5px 8.5px / 4px 4px,
+    radial-gradient(circle, color-mix(in srgb, currentColor 50%, transparent) 1.3px, transparent 1.6px) 5px 10px / 4px 4px,
+    radial-gradient(circle, color-mix(in srgb, currentColor 38%, transparent) 1.3px, transparent 1.6px) 8.5px 8.5px / 4px 4px,
+    radial-gradient(circle, color-mix(in srgb, currentColor 25%, transparent) 1.3px, transparent 1.6px) 10px 5px / 4px 4px,
+    radial-gradient(circle, color-mix(in srgb, currentColor 13%, transparent) 1.3px, transparent 1.6px) 8.5px 1.5px / 4px 4px;
+  background-repeat: no-repeat;
+  animation: spin .8s steps(8) infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+
+/* --- tables: dense, one line per row, sticky header --- */
+.box {
+  overflow: auto;
+  max-height: calc(100vh - 120px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+table { width: 100%; border-collapse: collapse; min-width: 760px; }
+table.fixed { table-layout: fixed; }
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--text); }
+th[aria-sort="ascending"]::after { content: " ▲"; }
+th[aria-sort="descending"]::after { content: " ▼"; }
+
+td {
+  padding: 3px 10px;
+  height: 28px;
+  border-bottom: 1px solid var(--line2);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+td.clip { overflow: hidden; text-overflow: ellipsis; }
+table:not(.fixed) td.clip { max-width: 360px; }
+tbody tr:hover td { background: var(--line2); }
+tr.pending td { background: var(--pend-bg); }
+.empty { padding: 16px 10px; color: var(--muted); }
+
+/* --- confirm dialog --- */
+dialog {
+  border: 0;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 520px;
+  width: calc(100% - 32px);
+  background: var(--card);
+  color: var(--text);
+}
+dialog::backdrop { background: rgba(0, 0, 0, .45); }
+dialog ul { padding-left: 18px; max-height: 240px; overflow: auto; }

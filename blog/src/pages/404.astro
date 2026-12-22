@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro"
+import NotFoundPage from "../views/NotFoundPage.jsx"
+import { getSiteData } from "../lib/posts.js"
+
+const site = await getSiteData()
+---
+<Base title="404: Not Found">
+  <NotFoundPage client:load site={site} />
+</Base>

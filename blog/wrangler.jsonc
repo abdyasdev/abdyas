@@ -1,0 +1,37 @@
+// Cloudflare Worker for blog.abdyas.dev: static pages from dist/ and a small API (worker/index.js).
+// Workers Builds: root `blog`, build `npm run build`, deploy `npx wrangler deploy`.
+{
+  "name": "abdyas-blog",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    // The Worker checks that a post exists by asking for its page.
+    "binding": "ASSETS",
+    // Only the API runs the Worker; pages and their headers (public/_headers) are served without it.
+    "run_worker_first": ["/api/*"]
+  },
+  "routes": [{ "pattern": "blog.abdyas.dev", "custom_domain": true }],
+  // No *.workers.dev copy of the site, so no canonical redirect is needed.
+  "workers_dev": false,
+  "preview_urls": false,
+  "d1_databases": [
+    // Made by `npx wrangler d1 create abdyas-blog` (2026-12-15); the id is not a secret.
+    { "binding": "DB", "database_name": "abdyas-blog", "database_id": "a21c69e1-be21-422c-b2f6-33c90c5d73be", "migrations_dir": "migrations" }
+  ],
+  // Limits per caller (IPv4 or IPv6 /64, only a key, never stored) and site-wide. The period is
+  // 10 or 60 seconds; Cloudflare counts per location, so the numbers are approximate.
+  // RATE_TOTAL: 60 writes a minute is at most 86,400 a day, under D1's free 100,000.
+  "ratelimits": [
+    { "name": "RATE_COUNT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } },
+    { "name": "RATE_WRITE", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } },
+    { "name": "RATE_TOTAL", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } }
+  ],
+  "vars": { "FROM_EMAIL": "contact@abdyas.dev" },
+  // Secrets (`npx wrangler secret put <NAME>`; secrets survive a deploy, dashboard vars don't):
+  // TURNSTILE_SECRET, CONTACT_EMAIL, OWNER_EMAIL, ACCESS_TEAM, ACCESS_AUD.
+  "send_email": [{ "name": "EMAIL" }],
+  // Our own console lines only: invocation logs would keep each request's headers, IP included.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}
