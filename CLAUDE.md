@@ -32,6 +32,10 @@ cd blog && npm run dev:api          # after a build: local D1 + blog Worker API 
 - Personal repo: no PR flow, push to `main`; commit with the
   repo-local `abdyas` identity, never the global one; no employer names, internal hosts
   or the owner's real name in repo docs.
+- Before every push that changes how a page looks: build, serve it locally, and look at each
+  changed page plus one page of every other kind at desktop 1440x900, tablet 1024x768 and
+  phone 390x844, in dark and light. No console errors, no sideways scroll, nothing cut off or
+  overlapping. Give the owner the local link; push only when all of it is clean.
 - Page copy (bio, headings, labels) is the owner's own words: never rewrite it; add new
   text only when asked, and say which.
 - Content (home text, photo, posts) lives in `content/`, a git-ignored clone of the private
