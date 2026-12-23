@@ -113,7 +113,7 @@ button.c-search { background-color: rgba(0, 0, 0, 0.03); }
 .ms-i + .ms-i { border-top: 1px solid var(--mui-palette-divider); }
 .ms-t { margin: 0; font: 500 17px/24px Roboto, sans-serif; }
 .ms-i:hover .ms-t { color: var(--mui-palette-primary-main); }
-.ms-i .nw-i { width: 56px; height: 56px; margin: 0; }
+.ms-i .nw-i { width: 72px; height: 72px; margin: 0; } /* every screen size; 56px read too small (owner) */
 
 /* reading bar on a scrolled post: title, Close, 2px progress line */
 .sb { position: fixed; top: 0; left: 0; right: 0; height: 57px; z-index: 1250; background: var(--mui-palette-background-default); border-bottom: 1px solid var(--mui-palette-divider); font-family: Roboto, sans-serif; }
@@ -178,6 +178,5 @@ button.c-search { background-color: rgba(0, 0, 0, 0.03); }
   .nw-e h2 { align-self: center; } /* the thumbnail centred on the title alone */
   .tp-h h1 { font-size: 20px; line-height: 28px; }
   .pg-title { font-size: 26px; line-height: 34px; }
-  .ms-i .nw-i { width: 48px; height: 48px; }
   .sb-in { padding: 0 16px; }
 }
