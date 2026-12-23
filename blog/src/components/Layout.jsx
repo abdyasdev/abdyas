@@ -150,6 +150,28 @@ function SearchBox({ onOpen }) {
   )
 }
 
+/** Desktop only (frame.css .hd-t): the post's title in the top bar once its own heading
+    (PostPage .pg-title) has scrolled up behind the bar. */
+function HeaderTitle({ text }) {
+  const [shown, setShown] = React.useState(false)
+  React.useEffect(() => {
+    const barHeight = 57
+    const heading = document.querySelector(".pg-title")
+    const observer = new IntersectionObserver(
+      ([entry]) => setShown(!entry.isIntersecting && entry.boundingClientRect.bottom <= barHeight),
+      { rootMargin: `-${barHeight}px 0px 0px 0px` }
+    )
+    observer.observe(heading)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    // hidden from screen readers: it repeats the heading
+    <div className={shown ? "hd-t on" : "hd-t"} aria-hidden="true">
+      <span>{text}</span>
+    </div>
+  )
+}
+
 /** Up to 16 topics for the right rail: most posts first, then A to Z. */
 const topTopics = tags => [...tags].sort((a, b) => b.count - a.count || (a.name < b.name ? -1 : 1)).slice(0, 16)
 
@@ -158,7 +180,8 @@ const topTopics = tags => [...tags].sort((a, b) => b.count - a.count || (a.name 
  * `ownTopics`: they belong to this page (a post's topics): no "All topics" link.
  */
 // railEnd: shown at the end of the right rail, under the topics (the post's More stories)
-function LayoutBody({ isRootPath = false, active = isRootPath ? "stories" : "", site, topics, ownTopics = false, railEnd, children }) {
+// headerTitle: a post's title, for the top bar (HeaderTitle)
+function LayoutBody({ isRootPath = false, active = isRootPath ? "stories" : "", site, topics, ownTopics = false, railEnd, headerTitle, children }) {
   const { toggle } = useMode()
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [contactOpen, setContactOpen] = React.useState(false)
@@ -214,6 +237,7 @@ function LayoutBody({ isRootPath = false, active = isRootPath ? "stories" : "", 
         >
           <Box sx={{ maxWidth: "1134px", mx: "auto", px: "1.5rem", height: "56px", display: "flex", alignItems: "center", gap: 1 }}>
             <Logo />
+            {headerTitle && <HeaderTitle text={headerTitle} />}
             <Box sx={{ display: "flex", gap: "2px", alignItems: "center", "@media (max-width: 1080px)": { display: "none" } }}>
               <Button size="small" href="https://abdyas.dev/" sx={headerButton}>
                 About

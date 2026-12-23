@@ -241,7 +241,7 @@ export default function PostPage({ site, post, tags, more, children }) {
   }, [])
 
   return (
-    <Layout site={site} topics={tags} ownTopics railEnd={<RailStories more={more} />}>
+    <Layout site={site} topics={tags} ownTopics railEnd={<RailStories more={more} />} headerTitle={post.title}>
       <ProgressAppBar text={post.title} percent={percent} />
       <BackToTop />
       {tags.length > 0 && <ChipRow tags={tags} />}

@@ -122,6 +122,13 @@ button.c-search { background-color: rgba(0, 0, 0, 0.03); }
 .sb-x { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; color: var(--mui-palette-text-secondary); }
 .sb-x:hover { color: var(--mui-palette-primary-main); background-color: var(--mui-palette-action-hover); }
 @media (min-width: 1081px) { .sb { display: none; } } /* desktop: no reading bar (owner) */
+/* desktop: the post title in the top bar instead (approved mockup abdyas.header-post-opt-b), on the
+   post column's left edge (half of .c-grid minus the left rail and gap); fades in and rises 8px */
+.hd-t { position: absolute; top: 0; left: max(292px, calc(50% - 328px)); right: calc(50% - 172px); height: 56px; display: flex; align-items: center; font: 500 15px/24px Roboto, sans-serif; color: var(--mui-palette-text-primary); opacity: 0; transform: translateY(8px); visibility: hidden; transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s; }
+.hd-t.on { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.hd-t span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1180px) { .hd-t { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hd-t { transform: none; transition: none; } }
 /* back to top: desktop only, fixed at the bottom just right of the post, on the rail's left edge
    (the post ends 300px right of the page centre, then the 48px gap); its name centred under it */
 .tt { position: fixed; left: calc(50% + 348px); bottom: 32px; z-index: 1100; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; font: 400 12px/16px Roboto, sans-serif; color: var(--mui-palette-text-secondary); }
