@@ -129,6 +129,80 @@ button.c-search { background-color: rgba(0, 0, 0, 0.03); }
 .hd-t span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1180px) { .hd-t { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hd-t { transform: none; transition: none; } }
+/* desktop, home page: the cat (HeaderCat.jsx; approved mockup abdyas.header-home-opt-d) lives on the
+   top bar's bottom line, from the post column's left edge; no data-pose yet, no cat */
+.ct { position: absolute; bottom: 0; left: max(292px,calc(50% - 328px)); right: calc(50% - 172px); height: 42px; transform-origin: bottom; pointer-events: none; color: var(--mui-palette-text-secondary); }
+.cat { position: absolute; left: 0; bottom: 0; display: block; overflow: visible; }
+.cat .face > g { visibility: hidden; }
+.cat[data-pose=walk] .p-walk, .cat[data-pose=sit] .p-sit, .cat[data-pose=sleep] .p-sleep { visibility: visible; }
+.cat .fl { fill: currentColor; }
+.cat .ln { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.cat .ey { fill: var(--mui-palette-background-default); transform-box: fill-box; transform-origin: center; animation: ct-blink 4s infinite; }
+.cat .cl { fill: none; stroke: var(--mui-palette-background-default); stroke-width: 1.1; stroke-linecap: round; }
+.cat .lg { fill: none; stroke: currentColor; stroke-width: 3.800; stroke-linecap: round; stroke-linejoin: round; }
+.cat .far { color: color-mix(in srgb,var(--mui-palette-text-secondary) 72%,var(--mui-palette-background-default)); }
+.cat .tl { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.cat .hd, .cat .look, .cat .ear, .cat .paw, .cat .yw, .cat .bug, .cat .fish { transform-box: view-box; }
+.cat .hd { transform-origin: 32.500px 16px; }
+.cat .ear { transform-origin: 36px 7px; }
+.cat .paw { transform-origin: 33px 25px; }
+.cat .yw { transform-origin: 32.500px 13px; fill: var(--mui-palette-background-default); transform: scale(0); }
+.cat .shut, .cat .scan path { opacity: 0; }
+.cat:not([data-act=bug]) .bug, .cat:not([data-act=phish]) .fish { visibility: hidden; }
+.cat .scan path { fill: none; stroke: var(--mui-palette-primary-main); stroke-width: 1.300; stroke-linecap: round; }
+.cat .bug { fill: #e5484d; stroke: #e5484d; stroke-width: 1; stroke-linecap: round; }
+/* the bug's six legs step in two sets of three, as an insect's do */
+.cat .bl { transform-box: fill-box; transform-origin: 50% 0; }
+/* three stretches, with the legs still while the bug stops (24-32% and 46-52% of ct-bug) */
+.cat[data-act=bug] .bl { animation: ct-bl .135s ease-in-out 8 alternate,ct-bl .126s ease-in-out 1.440s 5 alternate,ct-bl .135s ease-in-out 2.340s infinite alternate; }
+.cat[data-act=bug] .b2 { animation-direction: alternate-reverse; }
+.cat[data-act=bug] .bb { animation: ct-bb .135s ease-in-out 8 alternate,ct-bb .126s ease-in-out 1.440s 5 alternate,ct-bb .135s ease-in-out 2.340s infinite alternate; }
+.cat .bug .sp { stroke: var(--mui-palette-background-default); stroke-width: .8; }
+.cat .fish .line { fill: none; stroke: currentColor; stroke-width: .8; }
+.cat .fish .fb { fill: var(--mui-palette-primary-main); }
+.cat .fish .ey2 { fill: var(--mui-palette-background-default); }
+/* one activity at a time, named in data-act */
+.cat[data-act=ear] .ear { animation: ct-ear .3s ease-in-out 3; }
+.cat[data-act=yawn] .yw { animation: ct-yawn 2.2s ease-in-out; }
+.cat[data-act=yawn] .eyes { animation: ct-hide 2.2s step-end; }
+.cat[data-act=yawn] .shut { animation: ct-show 2.2s step-end; }
+.cat[data-act=yawn] .hd { animation: ct-tilt 2.2s ease-in-out; }
+.cat[data-act=scan] .scan path { animation: ct-ping 1.2s step-end 3; }
+.cat[data-act=scan] .scan path:nth-child(2) { animation-delay: .2s; }
+.cat[data-act=scan] .scan path:nth-child(3) { animation-delay: .4s; }
+.cat[data-act=scan] .look { animation: ct-right 4s ease-in-out; }
+.cat[data-act=bug] .bug { animation: ct-bug 4.500s linear; }
+.cat[data-act=bug] .look { animation: ct-down 4.500s ease-in-out; }
+.cat[data-act=bug] .paw { animation: ct-swat 4.500s ease-in-out; }
+.cat[data-act=phish] .fish { animation: ct-fish 5s ease-in-out; }
+.cat[data-act=phish] .look { animation: ct-right 5s ease-in-out; }
+.cat[data-act=phish] .hd { animation: ct-no 5s ease-in-out; }
+@keyframes ct-ear { 50% { transform: rotate(16deg); } }
+@keyframes ct-yawn { 0%,15%,100% { transform: scale(0); } 40%,65% { transform: scale(1); } }
+@keyframes ct-hide { 0%,85% { opacity: 0; } 95% { opacity: 1; } }
+@keyframes ct-show { 0%,85% { opacity: 1; } 95% { opacity: 0; } }
+@keyframes ct-tilt { 0%,100% { transform: none; } 40%,65% { transform: rotate(-9deg); } }
+@keyframes ct-ping { 0% { opacity: 1; } 60%,100% { opacity: 0; } }
+@keyframes ct-right { 0%,100% { transform: none; } 15%,85% { transform: translate(1.600px,0); } }
+@keyframes ct-down { 0%,85%,100% { transform: none; } 12%,75% { transform: translate(1.500px,1.100px); } }
+/* the bug climbs out of the line, crawls up, and the paw knocks it off the top of the screen */
+@keyframes ct-bug { 0% { transform: translate(105px,33px) scale(1,0); } 6% { transform: translate(103px,33px); } 24%,32% { transform: translate(82px,33px); } 46%,52% { transform: translate(63px,33px); } 64% { transform: translate(45px,33px); animation-timing-function: ease-out; } 86%,100% { transform: translate(98px,-34px) rotate(600deg); } }
+@keyframes ct-bl { from { transform: rotate(-32deg); } to { transform: rotate(32deg); } }
+@keyframes ct-bb { to { transform: translateY(-.500px); } }
+@keyframes ct-swat { 0%,58%,88%,100% { transform: none; } 64% { transform: rotate(-100deg); } 71%,80% { transform: rotate(-60deg); } }
+@keyframes ct-fish { 0%,100% { transform: translateY(-36px); } 25%,75% { transform: none; } 35%,55% { transform: translateY(-2px); } 45%,65% { transform: translateY(1px); } }
+@keyframes ct-no { 0%,38%,68%,100% { transform: none; } 43%,55% { transform: translateX(-1.400px) rotate(-5deg); } 49%,61% { transform: translateX(1.400px) rotate(5deg); } }
+.cat .eyes { transition: transform .15s ease-out; }
+.cat .sway { transform-box: view-box; transform-origin: 17px 33px; animation: ct-sway 1.6s ease-in-out infinite alternate; }
+.cat .br { transform-box: view-box; transform-origin: 20px 35px; animation: ct-br 2s ease-in-out infinite alternate; }
+.cat .z { font: 500 8px Roboto,sans-serif; fill: currentColor; transform-box: fill-box; transform-origin: center; transform: scale(0); animation: ct-z 3s linear infinite; }
+.cat .z2 { font-size: 6px; animation-delay: 1.5s; }
+@keyframes ct-sway { from { transform: rotate(-4deg); } to { transform: rotate(12deg); } }
+@keyframes ct-br { to { transform: scaleY(1.06); } }
+@keyframes ct-blink { 0%,94%,100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes ct-z { 0% { transform: translateY(4px) scale(0); } 40% { transform: none; } 100% { transform: translateY(-7px) scale(0); } }
+@media (max-width: 1180px) { .ct { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cat * { animation: none !important; } }
 /* back to top: desktop only, fixed at the bottom just right of the post, on the rail's left edge
    (the post ends 300px right of the page centre, then the 48px gap); its name centred under it */
 .tt { position: fixed; left: calc(50% + 348px); bottom: 32px; z-index: 1100; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; font: 400 12px/16px Roboto, sans-serif; color: var(--mui-palette-text-secondary); }

@@ -5,6 +5,7 @@ import * as React from "react"
 
 import BottomNav from "./BottomNav"
 import ContactDrawer from "./ContactDrawer"
+import HeaderCat from "./HeaderCat"
 import { PrivacyPopup } from "./Popup"
 import SearchDialog from "./SearchDialog"
 import Socials from "./Socials"
@@ -238,6 +239,7 @@ function LayoutBody({ isRootPath = false, active = isRootPath ? "stories" : "", 
           <Box sx={{ maxWidth: "1134px", mx: "auto", px: "1.5rem", height: "56px", display: "flex", alignItems: "center", gap: 1 }}>
             <Logo />
             {headerTitle && <HeaderTitle text={headerTitle} />}
+            {isRootPath && <HeaderCat />}
             <Box sx={{ display: "flex", gap: "2px", alignItems: "center", "@media (max-width: 1080px)": { display: "none" } }}>
               <Button size="small" href="https://abdyas.dev/" sx={headerButton}>
                 About
