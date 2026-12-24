@@ -52,7 +52,8 @@ Prerequisites: Node.js 24.23.0 (`.nvmrc`), npm.
   [template.html](template.html), never the generated file. Privacy text (page and popup):
   `privacy.md` in the content folder; page layout in [privacy.template.html](privacy.template.html). Styles: [public/app.css](public/app.css).
   The blog's privacy popup shows the same `## Summary`, and both popups (contact, privacy) copy
-  the blog's `Popup.jsx`: change them on both sites together.
+  the blog's `Popup.jsx`; the privacy notice (`public/notice.js`) copies its `PrivacyNotice.jsx`.
+  Change them on both sites together.
 - `public/lib/` is copied from skillbook `code-standard`: never edit it here.
 - Run locally: see [Quick start](#quick-start). `.dev.vars` is git-ignored.
 - Without `--local-upstream`, `wrangler dev` uses the `routes` host as the request URL and

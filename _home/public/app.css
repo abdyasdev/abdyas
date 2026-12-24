@@ -266,19 +266,19 @@ p { margin: 0; }
 :root {
   --sh-paper: #f8f9fc; --sh-text: #1c1c1a; --sh-muted: #5f5e5a; --sh-line: rgba(0, 0, 0, .23); --sh-focus: #3b5bdb; --sh-err: #d32f2f;
   --sh-fill: rgba(0, 0, 0, .03); --sh-hint: .42; --sh-pill: #3b5bdb; --sh-pill-text: #fff; --sh-pill-hover: #294099;
-  --sh-edge: rgba(0, 0, 0, .08); --sh-shadow: rgba(0, 0, 0, .2);
+  --sh-edge: rgba(0, 0, 0, .08); --sh-shadow: rgba(0, 0, 0, .2); --pn-shadow: 0 8px 28px rgba(20, 30, 70, .25);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --sh-paper: #14170f; --sh-text: #f5f5f7; --sh-muted: #a1a1a6; --sh-line: rgba(255, 255, 255, .23); --sh-focus: #e9daac; --sh-err: #f44336;
     --sh-fill: rgba(0, 0, 0, .15); --sh-hint: .5; --sh-pill: #e9daac; --sh-pill-text: rgba(0, 0, 0, .87); --sh-pill-hover: #a39978;
-    --sh-edge: rgba(255, 255, 255, .08); --sh-shadow: rgba(0, 0, 0, .6);
+    --sh-edge: rgba(255, 255, 255, .08); --sh-shadow: rgba(0, 0, 0, .6); --pn-shadow: 0 12px 48px rgba(0, 0, 0, .6);
   }
 }
 :root[data-theme="dark"] {
   --sh-paper: #14170f; --sh-text: #f5f5f7; --sh-muted: #a1a1a6; --sh-line: rgba(255, 255, 255, .23); --sh-focus: #e9daac; --sh-err: #f44336;
   --sh-fill: rgba(0, 0, 0, .15); --sh-hint: .5; --sh-pill: #e9daac; --sh-pill-text: rgba(0, 0, 0, .87); --sh-pill-hover: #a39978;
-  --sh-edge: rgba(255, 255, 255, .08); --sh-shadow: rgba(0, 0, 0, .6);
+  --sh-edge: rgba(255, 255, 255, .08); --sh-shadow: rgba(0, 0, 0, .6); --pn-shadow: 0 12px 48px rgba(0, 0, 0, .6);
 }
 /* The page doesn't scroll behind. The scrollbar's room goes too, else it stays as a bright strip
    beside the dimmed page; padding of the same width (app.js) keeps the page in place. */
@@ -376,6 +376,16 @@ textarea.field { display: block; height: 102px; padding: 15.5px 13px; resize: no
   .x { display: flex; }
 }
 @keyframes pop-in { from { opacity: 0; } }
+
+/* Privacy notice (notice.js): a copy of the blog's (frame.css .pn). */
+.pn-wrap { position: fixed; left: 0; right: 0; bottom: 24px; z-index: 10; display: flex; justify-content: center; pointer-events: none; }
+.pn { pointer-events: auto; box-sizing: border-box; margin: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px 14px 20px; border-radius: 8px; background: var(--sh-pill); color: var(--sh-pill-text); font: 500 16px/24px "abdyas-sheet", Roboto, sans-serif; letter-spacing: .15px; box-shadow: var(--pn-shadow); }
+.pn a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.pn button { flex: none; box-sizing: border-box; height: 28px; padding: 3px 14px; border: 1px solid transparent; border-radius: 999px; background: var(--sh-pill-text); color: var(--sh-pill); font: 500 13px/20px "abdyas-sheet", Roboto, sans-serif; cursor: pointer; }
+.pn a:focus-visible, .pn button:focus-visible { outline-color: var(--sh-pill-text); }
+@keyframes pn-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) { .pn { animation: pn-in .35s; } }
+@media (max-width: 599.95px) { .pn { flex: 1; } }
 
 /* Privacy page: title on the left, policy on the right, like the home page. */
 .pv-side { flex: 0 1 340px; min-width: 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
