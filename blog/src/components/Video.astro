@@ -1,0 +1,12 @@
+---
+// In a post: <Video id="YouTube id" title="what it shows" caption="..." poster={importedImage} />
+// The poster is served from this site, so YouTube still gets no request before the click.
+import { getImage } from "astro:assets"
+import VideoPlayer from "./VideoPlayer.jsx"
+const { id, title, caption, poster } = Astro.props
+const image = poster && (await getImage({ src: poster, width: 1280 }))
+---
+<figure class="gatsby-resp-image-figure">
+  <VideoPlayer client:visible id={id} title={title} poster={image?.src} />
+  {caption && <figcaption class="gatsby-resp-image-figcaption">{caption}</figcaption>}
+</figure>

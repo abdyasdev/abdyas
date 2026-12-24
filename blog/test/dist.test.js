@@ -74,6 +74,10 @@ test("pages and scripts call no third-party host except analytics, Lyket and Tur
   for (const f of files) assert.doesNotMatch(read(f), banned, f)
 })
 
+test("a video in a post loads nothing from YouTube before the click", () => {
+  for (const p of posts) assert.doesNotMatch(read(`post/${p}/index.html`), /<iframe|youtube-nocookie|ytimg/, p)
+})
+
 // --- the owner's /admin page stays private ---
 
 test("/admin is built, tells search engines to stay away", () => {

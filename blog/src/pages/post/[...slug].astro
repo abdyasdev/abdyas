@@ -3,6 +3,7 @@ import { getImage } from "astro:assets"
 import { render } from "astro:content"
 import Base from "../../layouts/Base.astro"
 import PostPage from "../../views/PostPage.jsx"
+import Video from "../../components/Video.astro"
 import { SITE, card, getPosts, getSiteData, tagPath } from "../../lib/posts.js"
 
 export async function getStaticPaths() {
@@ -43,6 +44,6 @@ const date = post.date.toLocaleDateString("en-US", { timeZone: "UTC" }) // 11/20
   >
     <span data-pagefind-meta={`title:${post.title}`} hidden></span>
     <span data-pagefind-meta={`date:${date}`} hidden></span>
-    <Content />
+    <Content components={{ Video }} />
   </PostPage>
 </Base>
