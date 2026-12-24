@@ -7,6 +7,7 @@ import BottomNav from "./BottomNav"
 import ContactDrawer from "./ContactDrawer"
 import HeaderCat from "./HeaderCat"
 import { PrivacyPopup } from "./Popup"
+import PrivacyNotice from "./PrivacyNotice"
 import SearchDialog from "./SearchDialog"
 import Socials from "./Socials"
 
@@ -188,6 +189,16 @@ function LayoutBody({ isRootPath = false, active = isRootPath ? "stories" : "", 
   const [contactOpen, setContactOpen] = React.useState(false)
   const [privacyOpen, setPrivacyOpen] = React.useState(false)
   const [notice, setNotice] = React.useState("") // a short note, e.g. for a feature still being built
+  // the policy covers every subdomain: its summary opens as the home page's popup does; the link to
+  // the full page on the home site still works without script or in a new tab
+  const privacyLink = {
+    href: "https://abdyas.dev/privacy",
+    onClick: e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
+      e.preventDefault()
+      setPrivacyOpen(true)
+    },
+  }
   const railTopics = topics === undefined ? topTopics(site.tags) : topics
 
   React.useEffect(() => {
@@ -307,21 +318,11 @@ function LayoutBody({ isRootPath = false, active = isRootPath ? "stories" : "", 
               <span className="c-sep" aria-hidden="true">
                 |
               </span>
-              {/* the policy covers every subdomain: its summary opens as the home page's popup does;
-                  the link to the full page on the home site still works without script or in a new tab */}
-              <a
-                href="https://abdyas.dev/privacy"
-                onClick={e => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
-                  e.preventDefault()
-                  setPrivacyOpen(true)
-                }}
-              >
-                Privacy
-              </a>
+              <a {...privacyLink}>Privacy</a>
             </div>
           </footer>
         </div>
+        <PrivacyNotice linkProps={privacyLink} />
         <PrivacyPopup open={privacyOpen} onClose={() => setPrivacyOpen(false)} paragraphs={site.privacy} />
         <BottomNav isRootPath={isRootPath} onToggleTheme={toggle} showFor={showFor} />
         <Snackbar

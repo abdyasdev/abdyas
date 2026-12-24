@@ -37,7 +37,7 @@ MUI React components.
 - `public/sw.js` removes the offline service worker the Gatsby version installed.
 - Claps: [Lyket](https://lyket.dev); the public key comes from the build variable
   `PUBLIC_LYKET_API_KEY`. The lists read all their counts in one batched Lyket call, without
-  a Lyket session id (`src/lib/claps.js`). Contact form: posts to `https://abdyas.dev/api/contact` (the home Worker, same Turnstile check as the home page; it allows this origin by CORS). The footer's Privacy opens the `## Summary` of the home page's `privacy.md` (content folder) in the same popup (`src/components/Popup.jsx`, copied by the home page).
+  a Lyket session id (`src/lib/claps.js`). Contact form: posts to `https://abdyas.dev/api/contact` (the home Worker, same Turnstile check as the home page; it allows this origin by CORS). The footer's Privacy opens the `## Summary` of the home page's `privacy.md` (content folder) in the same popup (`src/components/Popup.jsx`, copied by the home page). A privacy notice (`src/components/PrivacyNotice.jsx`) shows on every page until the reader clicks OK (kept in localStorage).
 
 ## Security
 

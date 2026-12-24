@@ -43,6 +43,19 @@ button.c-search { background-color: rgba(0, 0, 0, 0.03); }
 .c-foot a:hover { color: var(--mui-palette-primary-main); }
 .c-sep { opacity: .6; }
 
+/* --- privacy notice (PrivacyNotice.jsx): over the page, under the popups --- */
+.pn { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1200; box-sizing: border-box; width: max-content; max-width: calc(100vw - 32px); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px 14px 20px; border-radius: 8px; background: var(--mui-palette-primary-main); color: var(--mui-palette-primary-contrastText); font: 500 16px/24px Roboto, sans-serif; box-shadow: 0 8px 28px rgba(20, 30, 70, .25); }
+.mode-dark .pn { box-shadow: 0 12px 48px rgba(0, 0, 0, .6); }
+.pn p { margin: 0; }
+.pn p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.pn .nw-f, .pn .nw-f:hover { flex: none; background: var(--mui-palette-primary-contrastText); border-color: transparent; color: var(--mui-palette-primary-main); }
+.pn a:focus-visible, .pn .nw-f:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.pn .nw-f:focus-visible { outline-color: var(--mui-palette-primary-contrastText); }
+@keyframes pn-up { from { transform: translate(-50%, 120%); } }
+@media (prefers-reduced-motion: no-preference) { .pn { animation: pn-up .35s cubic-bezier(0, 0, .2, 1); } }
+@media (max-width: 1080px) { .pn { bottom: calc(72px + env(safe-area-inset-bottom)); } } /* above the bottom nav */
+@media (max-width: 599.95px) { .pn { width: calc(100vw - 32px); } }
+
 /* --- post lists --- */
 .nw-top { display: none; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
 /* the row's name, as the rail's "Topics" heading on desktop; one line with the chips (owner) */
