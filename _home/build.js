@@ -19,6 +19,11 @@ const FEED_URL = "https://blog.abdyas.dev/rss.xml";
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
+const XML_ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
+/** Plain text of an XML value, so esc() doesn't escape it twice. */
+const unescapeXml = (s) => s.replace(/&(?:#x([\da-f]+)|#(\d+)|(amp|lt|gt|quot|apos));/gi, (_, hex, dec, name) =>
+  name ? XML_ENTITIES[name.toLowerCase()] : String.fromCodePoint(hex ? parseInt(hex, 16) : Number(dec)));
+
 /** Front matter fields and the body text of a `---`-fenced Markdown file. */
 function parse(md) {
   const m = md.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -55,8 +60,9 @@ async function latestPosts() {
   const res = await fetch(FEED_URL, { signal: AbortSignal.timeout(10_000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const text = (item, tag) => {
-    const m = item.match(new RegExp(`<${tag}>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${tag}>`));
-    return m ? m[1].trim() : "";
+    const m = item.match(new RegExp(`<${tag}>(<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${tag}>`));
+    if (!m) return "";
+    return (m[1] ? m[2] : unescapeXml(m[2])).trim(); // CDATA holds plain text already
   };
   const posts = (await res.text()).split("<item>").slice(1)
     .map((i) => ({ title: text(i, "title"), url: text(i, "link"), date: Date.parse(text(i, "pubDate")) || 0 }))
