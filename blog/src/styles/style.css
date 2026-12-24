@@ -22,6 +22,13 @@ img {
 
 /* Always keep room for the scrollbar, so short and long pages line up (logo doesn't jump). */
 html { scrollbar-gutter: stable; }
+/* While a popup is open (MUI locks the scroll on <body>) the room goes, else it stays as a bright
+   strip beside the dimmed page; padding of the same width (--scrollbar: Layout.jsx) keeps the page in
+   place. MUI sets that padding inline, but 0 on a page too short to scroll: hence !important. */
+html:has(> body[style*="overflow: hidden"]) { scrollbar-gutter: auto; }
+html:has(> body[style*="overflow: hidden"]) :is(body, .mui-fixed) { padding-right: var(--scrollbar, 0px) !important; }
+html:has(> body[style*="overflow: hidden"]) body::before { right: var(--scrollbar, 0px); }
+html:has(> body[style*="overflow: hidden"]) .tt { margin-left: calc(var(--scrollbar, 0px) / -2); }
 
 /* Page background: warm paper colours, a soft glow top left, and a thin line
    grid at the top of the page that fades out, so nothing sits behind the article text. */

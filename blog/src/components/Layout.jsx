@@ -222,6 +222,18 @@ function LayoutBody({ isRootPath = false, active = isRootPath ? "stories" : "", 
   }, [])
 
   React.useEffect(() => {
+    // the room kept for the scrollbar, for style.css while a popup hides it (clientWidth leaves it
+    // out on a page too short to scroll, so measure the box)
+    const root = document.documentElement
+    const measure = () => {
+      if (document.body.style.overflow !== "hidden") root.style.setProperty("--scrollbar", `${window.innerWidth - root.getBoundingClientRect().width}px`)
+    }
+    measure()
+    window.addEventListener("resize", measure)
+    return () => window.removeEventListener("resize", measure)
+  }, [])
+
+  React.useEffect(() => {
     // open search with command+k, or ctrl+k on Windows and Linux
     const onKey = event => {
       if (event.key === "k" && (event.metaKey || event.ctrlKey)) {

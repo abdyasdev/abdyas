@@ -33,6 +33,7 @@ export default function BottomNav({ isRootPath, onToggleTheme, showFor }) {
   return (
     <HideOnScroll>
       <Paper
+        className="mui-fixed"
         elevation={0}
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
         sx={{

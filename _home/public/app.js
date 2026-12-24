@@ -49,12 +49,20 @@ function render(state) {
   $("contact-h").hidden = $("contactLead").hidden = state.sent; // once sent, only the thank-you shows
 }
 
+/** Opens a popup; app.css needs the room kept for the scrollbar, so the page doesn't move
+    (clientWidth leaves it out on a page too short to scroll, so measure the box). */
+function openPopup(id) {
+  const root = document.documentElement;
+  root.style.setProperty("--scrollbar", `${window.innerWidth - root.getBoundingClientRect().width}px`);
+  $(id).showModal();
+}
+
 // --- handlers ---
 /** Privacy opens as a popup; the link still works as a page (new tab, no script). */
 function onPrivacy(e) {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
-  $("privacy").showModal();
+  openPopup("privacy");
 }
 
 /** Contact opens the form as a popup; a fresh open shows the form again after a send. */
@@ -62,7 +70,7 @@ function onContact(e) {
   if (e) e.preventDefault();
   store.set({ sent: false });
   $("banner").hidden = true;
-  $("contact").showModal();
+  openPopup("contact");
 }
 
 /** A click on the dimmed area around the popup closes it. */

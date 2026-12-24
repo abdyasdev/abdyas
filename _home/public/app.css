@@ -13,7 +13,7 @@
    this file adds the page layout. */
 
 /* --- base (page scale, not the dense tool scale of ui.css) --- */
-html { height: 100%; scroll-behavior: smooth; scrollbar-gutter: stable; } /* no sideways jump when a popup locks the scroll */
+html { height: 100%; scroll-behavior: smooth; scrollbar-gutter: stable; } /* short and long pages line up */
 body {
   min-height: 100%;
   font-size: 15px;
@@ -280,7 +280,11 @@ p { margin: 0; }
   --sh-fill: rgba(0, 0, 0, .15); --sh-hint: .5; --sh-pill: #e9daac; --sh-pill-text: rgba(0, 0, 0, .87); --sh-pill-hover: #a39978;
   --sh-edge: rgba(255, 255, 255, .08); --sh-shadow: rgba(0, 0, 0, .6);
 }
-html:has(#contact[open], #privacy[open]) { overflow: hidden; } /* the page doesn't scroll behind */
+/* The page doesn't scroll behind. The scrollbar's room goes too, else it stays as a bright strip
+   beside the dimmed page; padding of the same width (app.js) keeps the page in place. */
+html:has(#contact[open], #privacy[open]) { overflow: hidden; scrollbar-gutter: auto; }
+html:has(#contact[open], #privacy[open]) :is(body, .pn-wrap) { padding-right: var(--scrollbar, 0px); }
+html:has(#contact[open], #privacy[open]) body::before { right: var(--scrollbar, 0px); }
 #contact, #privacy {
   position: fixed;
   inset: auto 0 0 0;

@@ -13,7 +13,7 @@ export default function ProgressAppBar({ text, percent }) {
 
   return (
     <Fade in={trigger && !closed}>
-      <div className="sb">
+      <div className="sb mui-fixed">
         <div className="sb-in">
           <span className="sb-t">{text}</span>
           <button type="button" className="sb-x" aria-label="Close" onClick={() => setClosed(true)}>
