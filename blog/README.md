@@ -10,7 +10,10 @@ MUI React components.
 - Posts: `content/blog/posts/<year>/<slug>/index.mdx` (repo root; private `abdyas-content` repo, sample in `content.example/`) with their images beside them.
   URL: `/post/<year>/<slug>/`. Frontmatter: `title`, `description`, `date`, `category`,
   `tags`, `featuredImage`, `pinned`, and an optional square `thumbnail` for the lists (else the
-  cover's centre is cropped; schema in `src/content.config.js`).
+  cover's centre is cropped; schema in `src/content.config.js`). Required: `slowdowns`, what makes
+  the post slower to read (`[]` for none; the build fails without it).
+- Reading time (`src/lib/reading-time.js`): the words a reader sees / a speed from 175 words a
+  minute (no slowdown) to 100 (all four), plus a few seconds per picture, rounded.
 - Each page is Astro HTML plus one React island (`src/views/*.jsx`, `client:load`) for the
   MUI layout. The post text is static HTML passed into that island; its styles are in
   `src/styles/post-body.css`. The page frame and lists (three columns from 1181px: newsletter,

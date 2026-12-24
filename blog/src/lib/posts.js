@@ -2,9 +2,9 @@
 import { getCollection, render } from "astro:content"
 import { getImage } from "astro:assets"
 import kebabCase from "lodash/kebabCase.js"
-import readingTime from "reading-time"
 
 import privacyText from "@content/home/privacy.md?raw" // alias in astro.config.mjs
+import { minutesToRead, wordsIn } from "./reading-time.js"
 
 export const SITE = {
   title: "blog.abdyas.dev",
@@ -49,7 +49,12 @@ export async function getPosts() {
         date: entry.data.date,
         dateLong: longDate(entry.data.date),
         dateShort: shortDate(entry.data.date),
-        timeToRead: Math.ceil(readingTime(entry.body ?? "").minutes),
+        // the title, description and cover are read and looked at too
+        timeToRead: minutesToRead(
+          remarkPluginFrontmatter.words + wordsIn(`${entry.data.title} ${entry.data.description}`),
+          entry.data.slowdowns,
+          remarkPluginFrontmatter.pictures + 1
+        ),
         excerpt: remarkPluginFrontmatter.excerpt ?? "",
         thumb: square.src,
       }

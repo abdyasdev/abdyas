@@ -11,6 +11,7 @@ import rehypeCode from "./src/lib/rehype-code.js"
 import rehypeLinks from "./src/lib/rehype-links.js"
 import remarkFigure from "./src/lib/remark-figure.js"
 import remarkExcerpt from "./src/lib/remark-excerpt.js"
+import remarkWords from "./src/lib/reading-time.js"
 
 // The avatar belongs to the content, not the code (see content-dir.mjs).
 copyFileSync(`${CONTENT_DIR}/blog/avatar.png`, new URL("./public/avatar.png", import.meta.url))
@@ -36,7 +37,7 @@ export default defineConfig({
     syntaxHighlight: false,
     processor: unified({
       smartypants: true,
-      remarkPlugins: [remarkExcerpt, remarkFigure],
+      remarkPlugins: [remarkExcerpt, remarkWords, remarkFigure],
       rehypePlugins: [rehypeCode, rehypeLinks],
     }),
   },
