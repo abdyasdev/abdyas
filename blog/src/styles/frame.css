@@ -87,7 +87,7 @@ button.c-search { background-color: rgba(0, 0, 0, 0.03); }
 .nw-n { display: inline-flex; align-items: center; gap: 5px; }
 .nw-rt { margin-left: auto; } /* reading time, reads and the counts at the line's far right (owner) */
 .nw-n svg { flex: none; position: relative; top: -1px; } /* centres on the digits, not the line box (measured 0.75px low) */
-.nw-i { flex: none; display: block; width: 72px; height: 72px; border-radius: 4.8px; overflow: hidden; }
+.nw-i { flex: none; display: block; width: 100px; height: 100px; border-radius: 4.8px; overflow: hidden; }
 .nw-i img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 
 /* --- topics page, topic page, 404 --- */
@@ -240,9 +240,8 @@ button.c-search { background-color: rgba(0, 0, 0, 0.03); }
   .c-grid { display: block; max-width: 680px; }
   .nw { padding: 24px 0 8px; }
   .nw-top { display: flex; }
-  /* a post in a list, as the old blog (owner, measured on the live site): the thumbnail 100px,
+  /* a post in a list, as the old blog (owner, measured on the live site): the thumbnail
      centred beside the text; the description two lines at most */
-  .nw-i { width: 100px; height: 100px; }
   .nw-d { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   .c-right { padding: 8px 0 24px; }
   .c-right .c-search, .c-right .c-topics { display: none; }
@@ -260,7 +259,7 @@ button.c-search { background-color: rgba(0, 0, 0, 0.03); }
   .nw-e { column-gap: 14px; padding: 18px 0; }
   .nw-e h2 { font-size: 20px; line-height: 26px; }
   .nw-d { font-size: 16px; line-height: 26px; }
-  .nw-i { width: 80px; height: 80px; } /* owner: 56px read too small on phones */
+  .nw-i { width: 88px; height: 88px; } /* owner: 56px, then 80px read too small on phones */
   .nw-d { display: none; } /* phones: date and title only, as the old blog */
   .nw-e { grid-template-areas: "meta meta" "title thumb"; }
   .nw-e h2 { align-self: center; } /* the thumbnail centred on the title alone */
