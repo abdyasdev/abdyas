@@ -14,12 +14,6 @@ export const SITE = {
   url: "https://blog.abdyas.dev",
 }
 
-// Lyket keeps claps per id; these two posts were clapped under their Gatsby node ids.
-const LYKET_IDS = {
-  "2026/hello-world": "522d2f1a-282d-5094-a20c-8269b9c1d31b",
-  "2026/reverse-shells-that-beat-windows-defender": "83338107-bf8a-56d7-8887-f3eaff2e568a",
-}
-
 export const tagPath = tag => `/tag/${kebabCase(tag)}/`
 
 const fmt = (date, opts) => date.toLocaleDateString("en-US", { timeZone: "UTC", ...opts })
@@ -39,7 +33,6 @@ export async function getPosts() {
       return {
         entry,
         id: entry.id,
-        lyketId: LYKET_IDS[entry.id] ?? entry.id,
         slug: `/post/${entry.id}/`,
         title: entry.data.title,
         description: entry.data.description,
@@ -66,7 +59,6 @@ export async function getPosts() {
 // Card data for React islands: plain values only.
 export const card = p => ({
   id: p.id, // the API's key for counts
-  lyketId: p.lyketId,
   slug: p.slug,
   title: p.title,
   description: p.description,

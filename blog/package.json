@@ -19,7 +19,6 @@
     "@emotion/styled": "11.14.1",
     "@fontsource/charis-sil": "5.3.0",
     "@fontsource/roboto": "5.3.1",
-    "@lyket/react": "2.1.0",
     "@mui/icons-material": "7.3.11",
     "@mui/material": "7.3.11",
     "astro": "7.4.14",

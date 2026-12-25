@@ -49,9 +49,8 @@ function MoreStories({ more }) {
 // Post header and end: clap, responses and share as icons of one size (owner: one set, not too small).
 const ACTION_ICON = 22
 
-// Claps from Lyket: the clap icon and its count; a tap adds a clap. Hidden without a Lyket key.
+// The clap icon and its count; a tap adds a clap, once per browser.
 function ClapAction({ claps }) {
-  if (!claps.enabled) return null
   return (
     <button type="button" className="pm-n" aria-label="Clap" onClick={claps.clap}>
       <ClapIcon size={ACTION_ICON} />
@@ -226,7 +225,7 @@ function ShareButton({ title }) {
 export default function PostPage({ site, post, tags, more, children }) {
   const [percent, setPercent] = React.useState(0)
   const responses = usePostResponses(post.slug) // null until loaded, or when the API is down
-  const claps = useClaps(post.lyketId)
+  const claps = useClaps(post.slug, responses?.claps ?? null)
   const count = responses ? responseCount(responses.responses) : 0
 
   React.useEffect(() => {

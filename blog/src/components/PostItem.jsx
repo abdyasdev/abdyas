@@ -2,7 +2,6 @@
 // and the chip row shown above the home list on phones and tablets. Styles: frame.css.
 import * as React from "react"
 
-import { clapCounts } from "../lib/claps.js"
 import { getJson } from "../lib/api.js"
 
 export function ClapIcon({ size = 16 }) {
@@ -42,23 +41,19 @@ export function EyeIcon({ size = 16 }) {
   )
 }
 
-/** Claps (Lyket), responses and reads (our API) per post id, loaded after the page shows. Each source
-    fills in on its own; a failed one just leaves its counts out. Posts the API leaves out have 0. */
-export function usePostCounts(posts) {
-  const [claps, setClaps] = React.useState({})
-  const [responses, setResponses] = React.useState(null) // null until /api/counts answers
+/** Claps, responses and reads per post id, loaded after the page shows; if that fails the counts
+    are left out. Posts the API leaves out have 0. */
+export function usePostCounts() {
+  const [counts, setCounts] = React.useState(null) // null until /api/counts answers
   React.useEffect(() => {
     getJson("/api/counts")
-      .then(setResponses)
-      .catch(err => console.warn("response counts unavailable", err.message))
-    clapCounts([...new Set(posts.map(p => p.lyketId))])
-      .then(setClaps)
-      .catch(err => console.warn("clap counts unavailable", err?.message))
-  }, [posts])
+      .then(setCounts)
+      .catch(err => console.warn("counts unavailable", err.message))
+  }, [])
   return post => ({
-    claps: claps[post.lyketId] ?? 0,
-    responses: responses?.[post.id]?.responses ?? 0,
-    reads: responses ? (responses[post.id]?.reads ?? 0) : null, // null: not loaded, or the API is down
+    claps: counts?.[post.id]?.claps ?? 0,
+    responses: counts?.[post.id]?.responses ?? 0,
+    reads: counts ? (counts[post.id]?.reads ?? 0) : null, // null: not loaded, or the API is down
   })
 }
 

@@ -67,9 +67,9 @@ test("the old offline service worker is replaced by one that unregisters itself"
   assert.match(read("sw.js"), /registration\.unregister\(\)/)
 })
 
-test("pages and scripts call no third-party host except analytics, Lyket and Turnstile", () => {
+test("pages and scripts call no third-party host except analytics and Turnstile", () => {
   // Each of these once sent every visitor's IP elsewhere (images, follower count, fonts).
-  const banned = /framerusercontent\.com|flaticon\.com|api\.github\.com|b-r\.io|fonts\.googleapis|getform\.io/
+  const banned = /framerusercontent\.com|flaticon\.com|api\.github\.com|b-r\.io|fonts\.googleapis|getform\.io|lyket/
   const files = ["index.html", ...readdirSync(new URL("_astro/", DIST)).filter(f => f.endsWith(".js")).map(f => `_astro/${f}`)]
   for (const f of files) assert.doesNotMatch(read(f), banned, f)
 })

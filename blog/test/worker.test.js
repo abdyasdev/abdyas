@@ -1,5 +1,5 @@
 // Tests for worker/index.js through its fetch entry, on a real SQLite (node:sqlite) loaded
-// with the real migration, behind a D1-shaped adapter. Turnstile, Access keys, the assets
+// with the real migrations, behind a D1-shaped adapter. Turnstile, Access keys, the assets
 // binding, rate limits and the mail binding are faked; nothing leaves the machine.
 import { beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
@@ -13,7 +13,8 @@ const AUD = "test-aud";
 const OWNER = "owner@example.com";
 const POST = "2026/first-post";
 const OTHER_POST = "2026/second-post";
-const MIGRATION = readFileSync(new URL("../migrations/0001_responses.sql", import.meta.url), "utf8");
+const MIGRATIONS = ["0001_responses.sql", "0002_post_claps.sql"]
+  .map((file) => readFileSync(new URL(`../migrations/${file}`, import.meta.url), "utf8")).join("\n");
 const HOST = new URL(ORIGIN).hostname;
 const TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
@@ -88,7 +89,7 @@ const counting = (name, max) => {
 beforeEach(async () => {
   sqlite = new DatabaseSync(":memory:");
   sqlite.exec("PRAGMA foreign_keys = ON;");
-  sqlite.exec(MIGRATION);
+  sqlite.exec(MIGRATIONS);
   turnstileCalls = [];
   turnstileAnswer = { success: true, hostname: HOST };
   sent = [];
@@ -152,7 +153,7 @@ test("a post's page data is its read count and its approved responses, replies i
 
 test("a post with nothing yet has zero reads and no responses", async () => {
   const { body } = await call(`/api/responses?post=${POST}`);
-  assert.deepEqual(body, { reads: 0, responses: [] });
+  assert.deepEqual(body, { reads: 0, claps: 0, responses: [] });
 });
 
 test("pending responses never show publicly, nor do responses of another post", async () => {
@@ -206,7 +207,7 @@ test("counts hold only approved top-level responses, per post", async () => {
   seed({ post: OTHER_POST });
   const { status, body, headers } = await call("/api/counts");
   assert.equal(status, 200);
-  assert.deepEqual(body, { [POST]: { responses: 2, reads: 0 }, [OTHER_POST]: { responses: 1, reads: 0 } });
+  assert.deepEqual(body, { [POST]: { responses: 2, reads: 0, claps: 0 }, [OTHER_POST]: { responses: 1, reads: 0, claps: 0 } });
   assert.equal(headers.get("cache-control"), "no-store");
 });
 
@@ -216,8 +217,8 @@ test("counts add each post's reads, also for a post with no response yet", async
   await post("/api/reads", { post: POST });
   await post("/api/reads", { post: OTHER_POST });
   assert.deepEqual((await call("/api/counts")).body, {
-    [POST]: { responses: 1, reads: 2 },
-    [OTHER_POST]: { responses: 0, reads: 1 },
+    [POST]: { responses: 1, reads: 2, claps: 0 },
+    [OTHER_POST]: { responses: 0, reads: 1, claps: 0 },
   });
 });
 
@@ -245,6 +246,27 @@ test("a read adds one and creates the row on the first read", async () => {
   assert.deepEqual((await post("/api/reads", { post: POST })).body, { reads: 2 });
   assert.equal((await call(`/api/responses?post=${POST}`)).body.reads, 2);
   assert.equal((await call(`/api/responses?post=${OTHER_POST}`)).body.reads, 0);
+});
+
+test("a clap on a post adds one, and shows in the post's data and in the counts", async () => {
+  assert.equal((await call(`/api/responses?post=${POST}`)).body.claps, 0);
+  assert.deepEqual((await post("/api/post-claps", { post: POST })).body, { claps: 1 });
+  assert.deepEqual((await post("/api/post-claps", { post: POST })).body, { claps: 2 });
+  assert.equal((await call(`/api/responses?post=${POST}`)).body.claps, 2);
+  assert.deepEqual((await call("/api/counts")).body, { [POST]: { responses: 0, reads: 0, claps: 2 } });
+});
+
+test("a clap on a post is refused for an unknown post, another site and over the limits", async () => {
+  const stored = () => sqlite.prepare("SELECT COUNT(*) AS n FROM post_claps").get().n;
+  assert.equal((await post("/api/post-claps", { post: "2026/nope" })).status, 404);
+  assert.equal((await post("/api/post-claps", { post: 1 })).status, 404);
+  assert.equal((await post("/api/post-claps", { post: POST }, { origin: "https://evil.example" })).status, 403);
+  assert.equal((await call(`/api/post-claps?post=${POST}`)).status, 404);
+  for (const name of ["count", "total"]) {
+    limitAnswer = { [name]: false };
+    assert.equal((await post("/api/post-claps", { post: POST })).status, 429, name);
+  }
+  assert.equal(stored(), 0);
 });
 
 test("a clap adds one on any approved response, replies too", async () => {

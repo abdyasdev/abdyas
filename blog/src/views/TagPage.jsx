@@ -5,7 +5,7 @@ import TopicFrame from "./TopicHeader"
 
 export default function TagPage({ site, tag, posts }) {
   const n = posts.length
-  const countsOf = usePostCounts(posts)
+  const countsOf = usePostCounts()
   return (
     <Layout active="topics" site={site}>
       <ChipRow tags={site.tags} />

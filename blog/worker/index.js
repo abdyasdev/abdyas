@@ -1,4 +1,4 @@
-// blog.abdyas.dev API: read counts and reader responses. Only /api/* runs this Worker
+// blog.abdyas.dev API: read counts, claps and reader responses. Only /api/* runs this Worker
 // (run_worker_first in wrangler.jsonc); every page is a static file.
 // Settings live in Cloudflare, not in the repo:
 //   vars: FROM_EMAIL
@@ -7,11 +7,12 @@
 //   local only, in git-ignored .dev.vars: DEV_EMAIL (skips Access on localhost)
 //
 // Public:
-//   GET  /api/responses?post=<slug>                     -> {reads, responses}  (approved only)
-//   GET  /api/counts                                    -> {<slug>: {responses, reads}}  (approved top-level; posts with neither left out)
+//   GET  /api/responses?post=<slug>                     -> {reads, claps, responses}  (approved only)
+//   GET  /api/counts                                    -> {<slug>: {responses, reads, claps}}  (approved top-level; posts with none left out)
 //   POST /api/reads     {post}                          -> {reads}
 //   POST /api/responses {post, name, body, parent_id?, token} -> {ok}  (saved as pending)
-//   POST /api/claps     {id}                            -> {claps}
+//   POST /api/claps     {id}                            -> {claps}  (on a response)
+//   POST /api/post-claps {post}                         -> {claps}  (on a post)
 // Owner only (Cloudflare Access on /admin and /api/admin/*, token checked here too):
 //   GET  /api/admin/responses?status=pending|approved   -> {responses}
 //   POST /api/admin/approve {id}                        -> {ok}
@@ -268,25 +269,28 @@ const PUBLIC_ROUTES = {
     const post = await existingPost(call.input.get("post"), call);
     const db = call.env.DB;
     const reads = await db.prepare("SELECT count FROM reads WHERE post = ?").bind(post).first();
+    const claps = await db.prepare("SELECT count FROM post_claps WHERE post = ?").bind(post).first();
     const { results } = await db.prepare(
       `SELECT ${PUBLIC_COLUMNS} FROM responses
         WHERE post = ? AND status = 'approved' ORDER BY id DESC LIMIT ?`)
       .bind(post, MAX_LISTED).all();
-    return { reads: reads?.count ?? 0, responses: results.map(publicResponse) };
+    return { reads: reads?.count ?? 0, claps: claps?.count ?? 0, responses: results.map(publicResponse) };
   },
 
-  // Response and read counts for the post lists (home, topics): one call instead of one per post.
+  // Response, read and clap counts for the post lists (home, topics): one call instead of one per post.
   async "GET /api/counts"(call) {
     await withinLimit(call.env.RATE_COUNT, call.caller);
     const { results } = await call.env.DB.prepare(
-      `SELECT post, SUM(responses) AS responses, SUM(reads) AS reads FROM (
-          SELECT post, COUNT(*) AS responses, 0 AS reads FROM responses
+      `SELECT post, SUM(responses) AS responses, SUM(reads) AS reads, SUM(claps) AS claps FROM (
+          SELECT post, COUNT(*) AS responses, 0 AS reads, 0 AS claps FROM responses
            WHERE status = 'approved' AND parent_id IS NULL GROUP BY post
           UNION ALL
-          SELECT post, 0, count FROM reads WHERE count > 0)
+          SELECT post, 0, count, 0 FROM reads WHERE count > 0
+          UNION ALL
+          SELECT post, 0, 0, count FROM post_claps WHERE count > 0)
         GROUP BY post ORDER BY post LIMIT ?`)
       .bind(MAX_COUNTED).all();
-    return Object.fromEntries(results.map((r) => [r.post, { responses: r.responses, reads: r.reads }]));
+    return Object.fromEntries(results.map((r) => [r.post, { responses: r.responses, reads: r.reads, claps: r.claps }]));
   },
 
   async "POST /api/reads"(call) {
@@ -297,6 +301,16 @@ const PUBLIC_ROUTES = {
        ON CONFLICT (post) DO UPDATE SET count = count + 1 RETURNING count`)
       .bind(post).first();
     return { reads: row.count };
+  },
+
+  async "POST /api/post-claps"(call) {
+    await withinWriteLimits(call);
+    const post = await existingPost(call.input.post, call);
+    const row = await call.env.DB.prepare(
+      `INSERT INTO post_claps (post, count) VALUES (?, 1)
+       ON CONFLICT (post) DO UPDATE SET count = count + 1 RETURNING count`)
+      .bind(post).first();
+    return { claps: row.count };
   },
 
   async "POST /api/responses"(call) {

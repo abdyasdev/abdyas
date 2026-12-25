@@ -26,7 +26,7 @@ MUI React components.
   the post ends with Claps, Share, Responses and three More stories.
 - Responses and reads (API in `worker/index.js`, database D1 `abdyas-blog`, schema in
   `migrations/`): a post shows its read count and approved responses; the topic lists show
-  each post's response and read counts (one `GET /api/counts` call) and clap count; the home
+  each post's response, read and clap counts (one `GET /api/counts` call); the home
   list shows reading time only. A reader posts a
   response with a name and text (no account, Turnstile check); it waits until the owner
   approves it on `/admin`, and the owner gets an email notice. Replies go one level deep;
@@ -38,9 +38,9 @@ MUI React components.
 - RSS at `/rss.xml` (the home page build reads its newest post), sitemap at
   `/sitemap-index.xml`.
 - `public/sw.js` removes the offline service worker the Gatsby version installed.
-- Claps: [Lyket](https://lyket.dev); the public key comes from the build variable
-  `PUBLIC_LYKET_API_KEY`. The lists read all their counts in one batched Lyket call, without
-  a Lyket session id (`src/lib/claps.js`). Contact form: posts to `https://abdyas.dev/api/contact` (the home Worker, same Turnstile check as the home page; it allows this origin by CORS). The footer's Privacy opens the `## Summary` of the home page's `privacy.md` (content folder) in the same popup (`src/components/Popup.jsx`, copied by the home page). A privacy notice (`src/components/PrivacyNotice.jsx`) shows on every page until the reader clicks OK (kept in localStorage).
+- Claps on posts: our own API and D1 (`src/lib/claps.js`, table `post_claps`); they replaced
+  Lyket, whose free plan ran out of pageviews (2026-12-25, its totals were copied over).
+- Contact form: posts to `https://abdyas.dev/api/contact` (the home Worker, same Turnstile check as the home page; it allows this origin by CORS). The footer's Privacy opens the `## Summary` of the home page's `privacy.md` (content folder) in the same popup (`src/components/Popup.jsx`, copied by the home page). A privacy notice (`src/components/PrivacyNotice.jsx`) shows on every page until the reader clicks OK (kept in localStorage).
 
 ## Security
 
@@ -59,8 +59,8 @@ MUI React components.
 - `/admin` and `/api/admin/*`: Cloudflare Access lets only the owner in, and the Worker
   checks the Access token again on every call (signature, audience, issuer, expiry, email).
   `/admin` has `noindex` and is left out of the sitemap and search.
-- Secrets live in Cloudflare (`npx wrangler secret put <NAME>`), never in the repo: the Lyket
-  key is public by design; the API needs `TURNSTILE_SECRET`, `CONTACT_EMAIL`, `OWNER_EMAIL`,
+- Secrets live in Cloudflare (`npx wrangler secret put <NAME>`), never in the repo:
+  the API needs `TURNSTILE_SECRET`, `CONTACT_EMAIL`, `OWNER_EMAIL`,
   `ACCESS_TEAM`, `ACCESS_AUD`. Secrets, not dashboard vars: `wrangler deploy` removes vars
   that are not in `wrangler.jsonc`.
 

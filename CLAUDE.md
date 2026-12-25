@@ -47,7 +47,7 @@ cd blog && npm run dev:api          # after a build: local D1 + blog Worker API 
 - The email address must never appear in HTML, JS or config the browser can fetch; it is
   served only by `POST /api/email` after a Turnstile check. Same goal for the blog.
 - No tracking: no third-party scripts except Cloudflare Turnstile, Cloudflare Web Analytics
-  (cookieless), Lyket (post likes) and YouTube videos in posts, loaded only after the reader
+  (cookieless) and YouTube videos in posts, loaded only after the reader
   presses play; `blog/test/dist.test.js` guards the list. Anything else only with a consent banner.
 - Style follows skillbook `code-standard` (tokens from `lib/ui.css`, style by class).
   Known exception: the text fade-in on load, requested by the owner.
