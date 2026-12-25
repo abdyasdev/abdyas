@@ -23,11 +23,11 @@ body {
 
 /* Page background copied from the blog (blog/src/styles/style.css): its page colours, a soft
    glow top left, and a thin line grid at the top that fades out. */
-:root { --bg: #f5f7fb; --page-line: rgba(40, 60, 110, 0.05); --page-glow: rgba(59, 91, 219, 0.08); }
+:root { --bg: #f5f7fb; --page-line: rgba(40, 60, 110, 0.05); --page-glow: rgba(59, 91, 219, 0.08); --logo: #3b5bdb; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #0d0f0b; --page-line: rgba(236, 235, 225, 0.055); --page-glow: rgba(233, 218, 172, 0.09); }
+  :root:not([data-theme="light"]) { --bg: #0d0f0b; --page-line: rgba(236, 235, 225, 0.055); --page-glow: rgba(233, 218, 172, 0.09); --logo: #6b8cff; }
 }
-:root[data-theme="dark"] { --bg: #0d0f0b; --page-line: rgba(236, 235, 225, 0.055); --page-glow: rgba(233, 218, 172, 0.09); }
+:root[data-theme="dark"] { --bg: #0d0f0b; --page-line: rgba(236, 235, 225, 0.055); --page-glow: rgba(233, 218, 172, 0.09); --logo: #6b8cff; }
 body {
   position: relative;
   background-image: radial-gradient(60rem 30rem at 10% -10%, var(--page-glow), transparent 70%);
@@ -166,6 +166,10 @@ p { margin: 0; }
 }
 /* The logo instead of a photo: the page shows no face (privacy). */
 .avatar { width: 72px; height: 72px; display: block; }
+.avatar svg { display: block; width: 100%; height: 100%; overflow: visible; color: var(--logo); }
+/* its movable parts show only while logo.js moves it, so at rest it is exactly the logo */
+.avatar .parts, .avatar svg[data-moving] .whole { display: none; }
+.avatar svg[data-moving] .parts { display: inline; }
 .who { display: flex; flex-direction: column; gap: 4px; }
 .role, .tags { font-family: "abdyas-mono", ui-monospace, monospace; }
 .who h1 { display: flex; justify-content: center; color: var(--text); }
@@ -257,12 +261,12 @@ p { margin: 0; }
    fits stays still (min with 0). Reduced motion cuts it with an ellipsis. */
 .blogline .track { --end: min(0px, calc(100cqw - 100%)); display: inline-block; animation: swing 8s ease-in-out; }
 .bpost:hover .track, .bpost:focus-visible .track { animation-play-state: paused; }
+.bpost.slid .track { animation: none; transition: transform 2.4s ease-in-out; }
+.bpost.slid:hover .track, .bpost.slid:focus-visible .track { transform: translateX(var(--end)); }
 @keyframes swing {
   0%, 10%, 90%, 100% { transform: none; }
   40%, 60% { transform: translateX(var(--end)); }
 }
-.bpost.slid .track { animation: none; transition: transform 2.4s ease-in-out; }
-.bpost.slid:hover .track, .bpost.slid:focus-visible .track { transform: translateX(var(--end)); }
 
 /* Contact and privacy popups: a copy of the blog's (Popup.jsx; MUI Dialog from 600px up, Drawer
    below), same sizes and the blog's own colours (--sh-*), so both sites show the same popup. */

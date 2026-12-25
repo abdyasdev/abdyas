@@ -13,8 +13,10 @@ _home/public/privacy.html
 content/
 # Copied from the content folder at build time
 _home/public/me.jpg
-_home/public/logo.svg
 _home/public/favicon.svg
 _home/public/favicon.ico
 _home/public/apple-touch-icon.png
 blog/public/avatar.png
+blog/public/favicon.ico
+blog/public/favicons/
+blog/public/me.jpg

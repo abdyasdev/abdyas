@@ -43,7 +43,7 @@ cd blog && npm install && npm run dev      # blog at http://localhost:4321
 
 | Part | Worker | Deploy |
 | --- | --- | --- |
-| Home page | `abdyas-home` | `cd _home && npm run deploy` (manual) |
+| Home page | `abdyas-home` | `cd _home && npm run deploy` (manual); a push to `abdyas-content` also starts a build, through its workflow |
 | Blog | `abdyas-blog` | push to `main`: Workers Builds runs `sh ../fetch-content.sh && npm run build` and `npx wrangler deploy` in `blog/` |
 
 Logs and rollback: Cloudflare dashboard → Workers → the Worker → Logs / Deployments.

@@ -25,6 +25,33 @@ test("every post in <content>/blog/posts has a page at /post/<year>/<slug>/", ()
   for (const p of posts) assert.ok(existsSync(new URL(`post/${p}/index.html`, DIST)), p)
 })
 
+// --- brand files copied from the content folder (astro.config.mjs) ---
+
+test("the tab, home-screen and share pictures the pages name are built", () => {
+  const icons = JSON.parse(read("manifest.webmanifest")).icons.map(icon => icon.src)
+  const linked = [...read("index.html").matchAll(/<link rel="(?:icon|apple-touch-icon)" href="([^"]+)"/g)].map(m => m[1])
+  const shared = read("index.html").match(/<meta property="og:image" content="https:\/\/blog\.abdyas\.dev([^"]+)"/)[1]
+  assert.equal(linked.length, 3)
+  for (const path of [...icons, ...linked, shared, "/favicon.ico"]) assert.ok(existsSync(new URL(`.${path}`, DIST)), path)
+})
+
+// --- the moving logo (HeaderCat.jsx, lib/logo-morph.js, _home/public/logo-motion.js) ---
+
+test("the logo has the shapes the cat is made from, or is a plain one that doesn't move", () => {
+  const drawing = file => readFileSync(`${CONTENT_DIR}/home/${file}`, "utf8")
+  const [head, chevron, block] = drawing("logo.svg").match(/ d="([^"]+)"/)?.[1].split(/(?=M)/) ?? []
+  const moving = drawing("logo-alive.svg")
+  if (!moving.includes('class="parts"')) return
+  assert.ok(chevron && block)
+  assert.equal(head.match(/[CQS]/g).length, 11) // STRETCHES in logo-morph.js cuts it at these curves
+  for (const part of ["whole", "look", "eye", "ear-left", "ear-right"]) assert.match(moving, new RegExp(`class="${part}"`), part)
+})
+
+test("a post has the places its greetings wait for", () => {
+  const page = read(`post/${posts[0]}/index.html`)
+  for (const name of ["mark", "pg-title", "pe"]) assert.match(page, new RegExp(`class="${name}"`), name)
+})
+
 // --- the feed the home page build reads (_home/build.js) ---
 
 test("the privacy popup carries the home page's privacy summary", () => {

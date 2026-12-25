@@ -1,5 +1,5 @@
 // Static build: Astro renders every page at build time; the Worker serves dist/ and its API (worker/).
-import { copyFileSync } from "node:fs"
+import { copyFileSync, mkdirSync } from "node:fs"
 import { defineConfig } from "astro/config"
 import { CONTENT_DIR } from "../content-dir.mjs"
 import mdx from "@astrojs/mdx"
@@ -13,8 +13,14 @@ import remarkFigure from "./src/lib/remark-figure.js"
 import remarkExcerpt from "./src/lib/remark-excerpt.js"
 import remarkWords from "./src/lib/reading-time.js"
 
-// The avatar belongs to the content, not the code (see content-dir.mjs).
-copyFileSync(`${CONTENT_DIR}/blog/avatar.png`, new URL("./public/avatar.png", import.meta.url))
+// Brand files belong to the content, not the code (see content-dir.mjs): copied into public/.
+const PUBLIC = new URL("./public/", import.meta.url)
+const FAVICONS = ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "android-chrome-192x192.png", "android-chrome-512x512.png"]
+mkdirSync(new URL("favicons/", PUBLIC), { recursive: true })
+for (const file of FAVICONS) copyFileSync(`${CONTENT_DIR}/home/${file}`, new URL(`favicons/${file}`, PUBLIC))
+copyFileSync(`${CONTENT_DIR}/home/favicon.ico`, new URL("favicon.ico", PUBLIC)) // asked for by its fixed name
+copyFileSync(`${CONTENT_DIR}/home/me.jpg`, new URL("me.jpg", PUBLIC)) // share image, see Base.astro
+copyFileSync(`${CONTENT_DIR}/blog/avatar.png`, new URL("avatar.png", PUBLIC))
 
 export default defineConfig({
   site: "https://blog.abdyas.dev",

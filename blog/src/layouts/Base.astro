@@ -17,7 +17,8 @@ import "../styles/post-body.css"
 import "../styles/frame.css"
 import { SITE } from "../lib/posts.js"
 
-const { title, description = SITE.description, image, noindex = false } = Astro.props
+// image: the link preview; pages without a cover show the logo (copied in astro.config.mjs)
+const { title, description = SITE.description, image = "/me.jpg", noindex = false } = Astro.props
 // home: site first; other pages: page first, so tabs show what the page is
 const fullTitle = Astro.url.pathname === "/" ? `${SITE.title} · ${title}` : `${title} · ${SITE.title}`
 ---
@@ -31,7 +32,7 @@ const fullTitle = Astro.url.pathname === "/" ? `${SITE.title} · ${title}` : `${
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {image && <meta property="og:image" content={new URL(image, SITE.url).href} />}
+    <meta property="og:image" content={new URL(image, SITE.url).href} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />

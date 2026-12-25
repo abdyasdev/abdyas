@@ -21,5 +21,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ---
 
-The MIT license above covers the code only. Text, photos and blog posts are
-© abdyas.dev, all rights reserved.
+The MIT license above covers the code only. Text, photos, blog posts, the logo and its
+animations (blog/src/components/HeaderCat.jsx, blog/src/lib/logo-morph.js and
+post-greetings.js, the logo and cat rules in blog/src/styles/frame.css, _home/public/logo.js and logo-motion.js) are © abdyas.dev, all rights reserved.

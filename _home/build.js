@@ -73,7 +73,9 @@ async function latestPosts() {
 
 const { fields, body } = parse(readFileSync(`${HOME}/content.md`, "utf8"));
 // Brand files belong to the content, not the code: copy them next to the page.
-for (const f of ["me.jpg", "logo.svg", "favicon.svg", "favicon.ico", "apple-touch-icon.png"]) copyFileSync(`${HOME}/${f}`, `public/${f}`);
+for (const f of ["me.jpg", "favicon.svg", "favicon.ico", "apple-touch-icon.png"]) copyFileSync(`${HOME}/${f}`, `public/${f}`);
+// Drawn into the page: its colour follows the theme button and public/logo.js moves it.
+const logo = readFileSync(`${HOME}/logo-alive.svg`, "utf8").trim();
 // Header logo and name heading: SVG paths in the logo font, so both look the same on every device.
 const wordmark = readFileSync(`${HOME}/wordmark.svg`, "utf8").trim();
 const nameSvg = readFileSync(`${HOME}/name.svg`, "utf8").trim();
@@ -143,6 +145,7 @@ console.log("built public/privacy.html");
 let html = readFileSync("template.html", "utf8")
   .replace("{{privacy}}", privacy.summary)
   .replace("{{wordmark}}", wordmark)
+  .replace("{{logo}}", logo)
   .replace("{{name_svg}}", nameSvg)
   .replace("{{bio}}", bioHtml(body))
   .replace("{{blog_posts}}", blogPosts)

@@ -50,7 +50,7 @@
     <div class="row split">
       <!-- Profile: name, role and tag come from content.md -->
       <section class="cell profile" aria-label="Profile">
-        <img class="fx d1 avatar" src="logo.svg" alt="" width="72" height="72">
+        <span class="fx d1 avatar">{{logo}}</span>
         <div class="who">
           <h1 class="fx d1"><span class="sr-only">{{name}}</span>{{name_svg}}</h1>
           <p class="fx d2 role">{{role}}</p>
@@ -120,6 +120,7 @@
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script type="module" src="app.js"></script>
+<script type="module" src="logo.js"></script>
 <script type="module" src="notice.js"></script>
 </body>
 </html>
