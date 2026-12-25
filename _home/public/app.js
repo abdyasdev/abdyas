@@ -128,6 +128,10 @@ function bindHandlers() {
   $("contact").addEventListener("click", onBackdrop);
   $("contactEmail").addEventListener("click", () => { $("contact").close(); $("showEmail").click(); });
   window.addEventListener("unhandledrejection", (e) => showError(e.reason));
+  // a long post title slides once by itself, from then on only under the mouse (app.css .slid)
+  for (const track of document.querySelectorAll(".blogline .track")) {
+    track.addEventListener("animationend", () => track.closest(".bpost").classList.add("slid"));
+  }
 }
 
 // --- start ---

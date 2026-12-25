@@ -252,14 +252,17 @@ p { margin: 0; }
 .bpost { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 4px 0; }
 .bpost:hover .post { color: var(--accent); }
 .blogline .meta { display: flex; gap: 6px; font-size: 13px; color: var(--muted); }
-/* One line: slides left until the end shows, pauses, slides back. A title that fits
-   stays still (min with 0). Hover pauses it; reduced motion cuts it with an ellipsis. */
-.blogline .track { display: inline-block; animation: swing 4s ease-in-out infinite alternate; }
+/* One line: slides left until the end shows, pauses, slides back, once: an endless slide keeps the
+   browser drawing. Hover pauses it, and afterwards (.slid, app.js) shows the end again. A title that
+   fits stays still (min with 0). Reduced motion cuts it with an ellipsis. */
+.blogline .track { --end: min(0px, calc(100cqw - 100%)); display: inline-block; animation: swing 8s ease-in-out; }
 .bpost:hover .track, .bpost:focus-visible .track { animation-play-state: paused; }
 @keyframes swing {
-  0%, 20% { transform: none; }
-  80%, 100% { transform: translateX(min(0px, calc(100cqw - 100%))); }
+  0%, 10%, 90%, 100% { transform: none; }
+  40%, 60% { transform: translateX(var(--end)); }
 }
+.bpost.slid .track { animation: none; transition: transform 2.4s ease-in-out; }
+.bpost.slid:hover .track, .bpost.slid:focus-visible .track { transform: translateX(var(--end)); }
 
 /* Contact and privacy popups: a copy of the blog's (Popup.jsx; MUI Dialog from 600px up, Drawer
    below), same sizes and the blog's own colours (--sh-*), so both sites show the same popup. */
